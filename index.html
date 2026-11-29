@@ -63,7 +63,7 @@
 <div class="card" style="margin-top:20px">
 <h2>師父短開示</h2>
 <div id="shorts-list" style="max-width:360px;margin:0 auto"><p class="meta" style="text-align:center">載入中……</p></div>
-<p class="meta"><a href="shorts.html">看全部短片</a> · 更多短片請見 <a href="https://www.youtube.com/@Shuman_Shi/shorts" target="_blank" rel="noopener">YouTube Shorts @Shuman_Shi</a>。</p>
+<p class="meta"><a href="shorts.html">看全部短片</a> · 更多短片請見 <a href="https://www.youtube.com/@Shifu-Shuman/shorts" target="_blank" rel="noopener">YouTube Shorts @Shifu-Shuman</a>。</p>
 </div>
 <script>
 fetch("shorts.json")
@@ -84,7 +84,7 @@ document.addEventListener("fullscreenchange",function(){if(document.fullscreenEl
 document.getElementById("shorts-list").addEventListener("click",function(e){if(e.target.closest("a"))return;var v=this.querySelector("video");if(!v)return;v.onwebkitendfullscreen=function(){v.pause();showInline(v);};try{var p=v.play();if(p&&p.catch)p.catch(function(){});if(v.requestFullscreen){var r=v.requestFullscreen();if(r&&r.catch)r.catch(function(){});}else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen();}catch(err){}setTimeout(function(){if(!(document.fullscreenElement||v.webkitDisplayingFullscreen))showInline(v);},800);});
 })
 .catch(function(){
-document.getElementById("shorts-list").innerHTML='<p class="meta">暫時讀不到清單，請直接到 <a href="https://www.youtube.com/@Shuman_Shi/shorts" target="_blank" rel="noopener">YouTube Shorts</a> 觀看。</p>';
+document.getElementById("shorts-list").innerHTML='<p class="meta">暫時讀不到清單，請直接到 <a href="https://www.youtube.com/@Shifu-Shuman/shorts" target="_blank" rel="noopener">YouTube Shorts</a> 觀看。</p>';
 });
 </script>
 <div class="card" style="margin-top:20px">
@@ -130,7 +130,7 @@ document.getElementById("shorts-list").innerHTML='<p class="meta">暫時讀不�
 </div>
 <div class="card">
 <h3>影音</h3>
-<p><a class="btn" href="https://www.youtube.com/@Shuman_Shi" target="_blank" rel="noopener">YouTube @Shuman_Shi</a>
+<p><a class="btn" href="https://www.youtube.com/@Shifu-Shuman" target="_blank" rel="noopener">YouTube @Shifu-Shuman</a>
 <a class="btn" href="http://lin.ee/CzVTLXS" target="_blank" rel="noopener">LINE 官方帳號</a></p>
 </div>
 </div>
