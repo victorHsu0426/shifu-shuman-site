@@ -47,14 +47,9 @@
 .send:disabled{background:#c9bda9;cursor:not-allowed}
 .foot-note{font-size:.82rem;color:var(--muted);margin-top:10px;text-align:center}
 .err{background:#fdf0ee;border:1px solid #e8c6c0;color:#8a3b31;border-radius:12px;padding:12px 14px;font-size:.92rem;margin:12px 0}
-.fb{background:#f7f4ec;border:1px dashed var(--line);border-radius:12px;padding:12px 14px;margin:14px 0;font-size:.9rem;color:#5a5145}
-.fb .fb-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.fb button{font:inherit;font-size:.88rem;padding:7px 14px;border-radius:999px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink)}
-.fb button.yes{background:var(--accent);border-color:var(--accent);color:#fff}
-.fb button:hover{opacity:.9}
 @media(max-width:559px){.bubble{max-width:88%}.send{min-width:60px}}
 </style></head><body>
-<header><div class="nav"><a class="brand" href="index.html">殊曼讀心<small>shifu-shuman.org</small></a><input type="checkbox" id="menu-toggle"><label for="menu-toggle" class="menu-btn" aria-label="選單">☰</label><nav class="links"><a href="index.html">首頁</a><span class="has-sub"><a href="about-me.html">見額法師</a><span class="submenu"><a href="about-me.html">見額法師簡介</a><a href="books.html">出版著作</a></span></span><a href="dharma-events.html">法訊</a><span class="has-sub"><a href="dharma-talks.html">佛法覺音</a><span class="submenu"><a href="dharma-talks.html">佛法覺音總覽</a><a href="platform-sutra.html">六祖壇經系列</a><a href="shorts.html">短開示</a><a href="ask.html">法語問心</a></span></span><a href="pilgrimage.html">菩薩覺旅</a><a href="articles/index.html">殊曼覺文</a><a href="faq.html">菩提覺見</a><a href="wallpaper.html">法語桌布下載</a><a href="english.html">English</a><button id="lang-toggle" class="lang-btn" aria-label="切換簡繁體">简</button></nav></div></header>
+<header><div class="nav"><a class="brand" href="index.html">殊曼讀心<small>shifu-shuman.org</small></a><input type="checkbox" id="menu-toggle"><label for="menu-toggle" class="menu-btn" aria-label="選單">☰</label><nav class="links"><a href="index.html">首頁</a><span class="has-sub"><a href="about-me.html">見額法師</a><span class="submenu"><a href="about-me.html">見額法師簡介</a><a href="books.html">出版著作</a></span></span><a href="dharma-events.html">法訊</a><span class="has-sub"><a href="dharma-talks.html">佛法覺音</a><span class="submenu"><a href="dharma-talks.html">佛法覺音總覽</a><a href="platform-sutra.html">六祖壇經系列</a><a href="shorts.html">短開示</a><a href="ask.html">法語問心</a><a href="chat.html">與師父對話</a></span></span><a href="pilgrimage.html">菩薩覺旅</a><a href="articles/index.html">殊曼覺文</a><a href="faq.html">菩提覺見</a><a href="wallpaper.html">法語桌布下載</a><a href="english.html">English</a><button id="lang-toggle" class="lang-btn" aria-label="切換簡繁體">简</button></nav></div></header>
 <main>
 <div class="chat-wrap">
   <div class="chat-head">
@@ -165,41 +160,6 @@
     scrollDown();
   }
 
-  var fbShown = false;
-  function showFeedback() {
-    if (fbShown) return;
-    fbShown = true;
-    var box = el('div', 'fb');
-    var p = el('p');
-    p.style.margin = '0';
-    p.textContent = '這段談話對你有幫助嗎？如果你願意，可以把剛剛的問題寄給我們，讓我們知道大家在煩惱什麼。不寄也沒關係。';
-    var row = el('div', 'fb-row');
-    var yes = el('button', 'yes');
-    yes.type = 'button';
-    yes.textContent = '願意，開啟郵件';
-    var no = el('button');
-    no.type = 'button';
-    no.textContent = '不用了，謝謝';
-    yes.addEventListener('click', function () {
-      var qs = history.filter(function (m) { return m.role === 'user'; })
-        .map(function (m) { return '・' + m.content; }).join('\n');
-      var body = '師父您好，我在「與師父對話」問了：\n\n' + qs.slice(0, 1200) +
-        '\n\n（這封信由我自行寄出，網站沒有自動送出任何內容。）';
-      location.href = 'mailto:buddhaworld2000@gmail.com?subject=' +
-        encodeURIComponent('與師父對話｜願意分享我的問題') +
-        '&body=' + encodeURIComponent(body);
-    });
-    no.addEventListener('click', function () {
-      box.textContent = '沒問題，這樣就好。願你平安吉祥。';
-    });
-    row.appendChild(yes);
-    row.appendChild(no);
-    box.appendChild(p);
-    box.appendChild(row);
-    stage.appendChild(box);
-    scrollDown();
-  }
-
   function setBusy(v) {
     busy = v;
     sendBtn.disabled = v;
@@ -237,7 +197,6 @@
       addMessage('master', reply);
       history.push({ role: 'assistant', content: reply });
       if (chips) chips.style.display = 'none';
-      showFeedback();
     } catch (e) {
       typing.remove();
       showError('現在連不上，請確認網路後再試一次。');
