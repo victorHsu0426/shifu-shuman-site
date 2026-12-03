@@ -47,6 +47,10 @@
 .send:disabled{background:#c9bda9;cursor:not-allowed}
 .foot-note{font-size:.82rem;color:var(--muted);margin-top:10px;text-align:center}
 .err{background:#fdf0ee;border:1px solid #e8c6c0;color:#8a3b31;border-radius:12px;padding:12px 14px;font-size:.92rem;margin:12px 0}
+.src{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line);font-size:.84rem;color:#6b6155}
+.src .k{font-weight:700;color:var(--accent-d);margin-right:6px}
+.src ul{margin:4px 0 0;padding-left:18px}
+.src li{margin:2px 0;line-height:1.6}
 @media(max-width:559px){.bubble{max-width:88%}.send{min-width:60px}}
 </style></head><body>
 <header><div class="nav"><a class="brand" href="index.html">殊曼讀心<small>shifu-shuman.org</small></a><input type="checkbox" id="menu-toggle"><label for="menu-toggle" class="menu-btn" aria-label="選單">☰</label><nav class="links"><a href="index.html">首頁</a><span class="has-sub"><a href="about-me.html">見額法師</a><span class="submenu"><a href="about-me.html">見額法師簡介</a><a href="books.html">出版著作</a></span></span><a href="dharma-events.html">法訊</a><span class="has-sub"><a href="dharma-talks.html">佛法覺音</a><span class="submenu"><a href="dharma-talks.html">佛法覺音總覽</a><a href="platform-sutra.html">六祖壇經系列</a><a href="shorts.html">短開示</a><a href="ask.html">法語問心</a><a href="chat.html">與師父對話</a></span></span><a href="pilgrimage.html">菩薩覺旅</a><a href="articles/index.html">殊曼覺文</a><a href="faq.html">菩提覺見</a><a href="wallpaper.html">法語桌布下載</a><a href="english.html">English</a><button id="lang-toggle" class="lang-btn" aria-label="切換簡繁體">简</button></nav></div></header>
@@ -124,6 +128,20 @@
         p.textContent = para.replace(/\n/g, ' ');
         bubble.appendChild(p);
       });
+      if (opts.sources && opts.sources.length) {
+        var box = el('div', 'src');
+        var head = el('span', 'k');
+        head.textContent = '出處';
+        box.appendChild(head);
+        var ul = el('ul');
+        opts.sources.forEach(function (s) {
+          var li = el('li');
+          li.textContent = '《' + s.title + '》';
+          ul.appendChild(li);
+        });
+        box.appendChild(ul);
+        bubble.appendChild(box);
+      }
     } else {
       bubble.textContent = text || '';
     }
@@ -194,7 +212,7 @@
       }
 
       var reply = conv(String(data.reply).trim());
-      addMessage('master', reply);
+      addMessage('master', reply, { sources: data.sources || [] });
       history.push({ role: 'assistant', content: reply });
       if (chips) chips.style.display = 'none';
     } catch (e) {

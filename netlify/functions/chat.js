@@ -11,6 +11,69 @@
  */
 
 const GROQ_URL = 'https://api.groq.com/openai/v1/chat/completions';
+const KB_URL = process.env.KB_URL || 'https://shuman-chat.netlify.app/kb/chunks.json';
+
+/* ---------- 知識庫（師父開示逐字稿）檢索 ---------- */
+let KB = null;
+let KB_AT = 0;
+const KB_TTL = 15 * 60 * 1000;
+
+function bigrams(s) {
+  const cjk = String(s).replace(/[^\u4e00-\u9fff]/g, '');
+  const out = [];
+  for (let i = 0; i < cjk.length - 1; i++) out.push(cjk.slice(i, i + 2));
+  return out;
+}
+
+async function loadKB() {
+  if (KB && Date.now() - KB_AT < KB_TTL) return KB;
+  const res = await fetch(KB_URL, { headers: { 'User-Agent': 'shuman-chat/1.0' } });
+  if (!res.ok) throw new Error('kb_fetch_' + res.status);
+  const data = await res.json();
+  const chunks = data.chunks || [];
+  const texts = chunks.map((c) => c[1]);
+  const tf = texts.map((t) => {
+    const m = new Map();
+    for (const b of bigrams(t)) m.set(b, (m.get(b) || 0) + 1);
+    return m;
+  });
+  const df = new Map();
+  for (const m of tf) for (const k of m.keys()) df.set(k, (df.get(k) || 0) + 1);
+  const N = texts.length;
+  KB = { sources: data.sources || [], chunks, texts, tf, df, N };
+  KB_AT = Date.now();
+  return KB;
+}
+
+function searchKB(kb, question, topK) {
+  const qb = bigrams(question).filter((b) => kb.df.has(b));
+  if (!qb.length) return [];
+  const scored = [];
+  for (let i = 0; i < kb.texts.length; i++) {
+    const m = kb.tf[i];
+    let s = 0;
+    for (const b of qb) {
+      const n = m.get(b);
+      if (n) s += (1 + Math.log(n)) * Math.log(1 + kb.N / kb.df.get(b));
+    }
+    if (s > 0) scored.push([s, i]);
+  }
+  scored.sort((a, b) => b[0] - a[0]);
+
+  const picked = [];
+  const usedSrc = new Set();
+  const top = scored.length ? scored[0][0] : 0;
+  for (const [score, i] of scored) {
+    if (score < top * 0.45) break;           // 相關度太低就不要硬引用
+    const title = kb.sources[kb.chunks[i][0]];
+    if (usedSrc.has(title)) continue;
+    usedSrc.add(title);
+    picked.push({ title, text: kb.texts[i], score });
+    if (picked.length >= (topK || 3)) break;
+  }
+  return picked;
+}
+
 
 /* ---------- 師父修訂版角色設定（v2） ---------- */
 const PERSONA = `你現在要扮演「見額法師」，一位將深奧的天台教理與現代生活緊密結合的佛教法師。
@@ -67,6 +130,62 @@ const CRISIS_NOTE =
   '請你先打 1925（安心專線）或 1995（張老師），或立刻找身邊信任的人陪你說說話。' +
   '你不需要一個人面對，好嗎？\n\n';
 
+/* ---------- 模型呼叫 ---------- */
+const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
+
+async function callGemini(key, system, messages) {
+  const model = process.env.CHAT_MODEL_GEMINI || 'gemini-2.0-flash';
+  const contents = messages.map((m) => ({
+    role: m.role === 'assistant' ? 'model' : 'user',
+    parts: [{ text: m.content }],
+  }));
+  const res = await fetch(
+    'https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent?key=' + key,
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'User-Agent': UA },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: system }] },
+        contents,
+        generationConfig: { temperature: 0.75, maxOutputTokens: 900 },
+      }),
+    }
+  );
+  if (!res.ok) {
+    const e = new Error('gemini_' + res.status);
+    e.status = res.status;
+    throw e;
+  }
+  const data = await res.json();
+  const parts = (data.candidates && data.candidates[0] && data.candidates[0].content
+    && data.candidates[0].content.parts) || [];
+  return parts.map((p) => p.text || '').join('').trim();
+}
+
+async function callGroq(key, system, messages) {
+  const res = await fetch(GROQ_URL, {
+    method: 'POST',
+    headers: {
+      Authorization: 'Bearer ' + key,
+      'Content-Type': 'application/json',
+      'User-Agent': UA,
+    },
+    body: JSON.stringify({
+      model: process.env.CHAT_MODEL || 'qwen/qwen3.8-27b',
+      temperature: 0.75,
+      max_tokens: 900,
+      messages: [{ role: 'system', content: system }, ...messages],
+    }),
+  });
+  if (!res.ok) {
+    const e = new Error('groq_' + res.status);
+    e.status = res.status;
+    throw e;
+  }
+  const data = await res.json();
+  return ((data.choices && data.choices[0] && data.choices[0].message.content) || '').trim();
+}
+
 /** 粗略的速率限制（同一個 warm instance 內有效） */
 const hits = new Map();
 function rateLimited(ip) {
@@ -116,7 +235,7 @@ exports.handler = async (event) => {
     return { statusCode: 405, headers: cors, body: JSON.stringify({ error: 'method_not_allowed' }) };
   }
 
-  const key = (process.env.GROQ_API_KEY || '').trim();
+  const key = (process.env.GEMINI_API_KEY || process.env.GROQ_API_KEY || '').trim();
   if (!key) {
     return {
       statusCode: 503,
@@ -152,63 +271,82 @@ exports.handler = async (event) => {
   const last = messages[messages.length - 1].content;
   const crisis = CRISIS.some((w) => last.includes(w));
 
-  const body = {
-    model: process.env.CHAT_MODEL || 'qwen/qwen3.8-27b',
-    temperature: 0.75,
-    max_tokens: 900,
-    messages: [{ role: 'system', content: PERSONA }, ...messages],
-  };
+  // 檢索師父開示原文，讓回答有出處
+  let hits = [];
+  if (!crisis) {
+    try {
+      const kb = await loadKB();
+      hits = searchKB(kb, last, 3);
+    } catch (e) {
+      hits = [];
+    }
+  }
+
+  const citeRule =
+    '\n\n【出處規則】若你的回答依據下列師父開示摘錄，請在相關段落結尾標註（出處：《標題》），' +
+    '標題必須照抄摘錄上方的出處，不可自行編造或改寫。若摘錄與問題無關，就依教理自然回答，不要硬引用、也不要標出處。' +
+    '不要說「根據檢索」或提到資料庫。';
+
+  const kbBlock = hits.length
+    ? '\n\n【師父開示原文摘錄（供你依據）】\n' +
+      hits
+        .slice(0, 2)
+        .map((h, i) => '[摘錄' + (i + 1) + '｜出處：《' + h.title + '》]\n' + h.text.slice(0, 500))
+        .join('\n\n')
+    : '';
+
+  const system = PERSONA + citeRule + kbBlock;
+  let reply = '';
+
+  const geminiKey = (process.env.GEMINI_API_KEY || '').trim();
+  const groqKey = (process.env.GROQ_API_KEY || '').trim();
 
   try {
-    const res = await fetch(GROQ_URL, {
-      method: 'POST',
-      headers: {
-        Authorization: 'Bearer ' + key,
-        'Content-Type': 'application/json',
-        'User-Agent':
-          'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
-      },
-      body: JSON.stringify(body),
-    });
-
-    if (!res.ok) {
-      const detail = await res.text();
-      return {
-        statusCode: 502,
-        headers: cors,
-        body: JSON.stringify({
-          error: 'upstream',
-          status: res.status,
-          message: '師父的線路有點不穩，請稍後再試一次。',
-          detail: detail.slice(0, 300),
-        }),
-      };
+    if (geminiKey) {
+      reply = await callGemini(geminiKey, system, messages);
+    } else {
+      reply = await callGroq(groqKey, system, messages);
     }
-
-    const data = await res.json();
-    let reply = (data.choices && data.choices[0] && data.choices[0].message.content) || '';
-    reply = reply.trim();
-    if (!reply) throw new Error('empty_reply');
-
-    // 去除 Markdown 標題與粗體符號，保留段落
-    reply = reply
-      .replace(/^#{1,6}\s*/gm, '')
-      .replace(/\*\*(.+?)\*\*/g, '$1')
-      .replace(/^\s*[-*]\s+/gm, '')
-      .replace(/\n{3,}/g, '\n\n');
-
-    if (crisis) reply = CRISIS_NOTE + reply;
-
-    return {
-      statusCode: 200,
-      headers: { ...cors, 'Cache-Control': 'no-store' },
-      body: JSON.stringify({ reply }),
-    };
   } catch (err) {
+    const status = err && err.status;
+    const isRate = status === 429;
     return {
-      statusCode: 500,
+      statusCode: isRate ? 429 : 502,
       headers: cors,
-      body: JSON.stringify({ error: 'server', message: '師父現在連不上，請稍後再試。' }),
+      body: JSON.stringify({
+        error: isRate ? 'rate_limited' : 'upstream',
+        status: status || 500,
+        message: isRate
+          ? '現在問的人有點多，師父正在一位一位回；稍等一分鐘再說好嗎？'
+          : '師父的線路有點不穩，請稍後再試一次。',
+      }),
     };
   }
+
+  if (!reply) {
+    return {
+      statusCode: 502,
+      headers: cors,
+      body: JSON.stringify({ error: 'empty', message: '這次沒有收到回覆，請再試一次。' }),
+    };
+  }
+
+  // 去除 Markdown 標題與粗體符號，保留段落
+  reply = reply
+    .replace(/^#{1,6}\s*/gm, '')
+    .replace(/\*\*(.+?)\*\*/g, '$1')
+    .replace(/^\s*[-*]\s+/gm, '')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+
+  if (crisis) reply = CRISIS_NOTE + reply;
+
+  return {
+    statusCode: 200,
+    headers: { ...cors, 'Cache-Control': 'no-store' },
+    body: JSON.stringify({
+      reply,
+      sources: hits.map((h) => ({ title: h.title })),
+    }),
+  };
 };
