@@ -134,32 +134,53 @@ const CRISIS_NOTE =
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 
 async function callGemini(key, system, messages) {
-  const model = process.env.CHAT_MODEL_GEMINI || 'gemini-2.0-flash';
+  const chain = [
+    process.env.CHAT_MODEL_GEMINI,
+    'gemini-3.1-flash-lite',
+    'gemini-3.5-flash-lite',
+    'gemini-flash-lite-latest',
+    'gemini-2.5-flash-lite',
+  ].filter(Boolean);
+
   const contents = messages.map((m) => ({
     role: m.role === 'assistant' ? 'model' : 'user',
     parts: [{ text: m.content }],
   }));
-  const res = await fetch(
-    'https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent?key=' + key,
-    {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'User-Agent': UA },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: system }] },
-        contents,
-        generationConfig: { temperature: 0.75, maxOutputTokens: 900 },
-      }),
+
+  let lastErr = null;
+  for (const model of chain) {
+    try {
+      const res = await fetch(
+        'https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent?key=' + key,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'User-Agent': UA },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: system }] },
+            contents,
+            generationConfig: { temperature: 0.75, maxOutputTokens: 900 },
+          }),
+        }
+      );
+      if (!res.ok) {
+        const e = new Error('gemini_' + res.status);
+        e.status = res.status;
+        lastErr = e;
+        if (res.status === 503 || res.status === 429 || res.status === 404) continue; // 換下一個模型
+        throw e;
+      }
+      const data = await res.json();
+      const parts = (data.candidates && data.candidates[0] && data.candidates[0].content
+        && data.candidates[0].content.parts) || [];
+      const text = parts.map((p) => p.text || '').join('').trim();
+      if (text) return text;
+      lastErr = new Error('gemini_empty');
+    } catch (e) {
+      lastErr = e;
+      if (e && e.status && e.status !== 503 && e.status !== 429 && e.status !== 404) throw e;
     }
-  );
-  if (!res.ok) {
-    const e = new Error('gemini_' + res.status);
-    e.status = res.status;
-    throw e;
   }
-  const data = await res.json();
-  const parts = (data.candidates && data.candidates[0] && data.candidates[0].content
-    && data.candidates[0].content.parts) || [];
-  return parts.map((p) => p.text || '').join('').trim();
+  throw lastErr || new Error('gemini_unavailable');
 }
 
 async function callGroq(key, system, messages) {
