@@ -1,0 +1,47 @@
+# handoff.md｜交接給下一個 session／另一台電腦
+
+## ⏯️ 目前做到哪
+
+2026-12-04 完成五件事並已推上 GitHub（`e0c1878`）：
+
+1. **YouTube 說明欄全部更新完畢**：528 支影片的 `sites.google.com/view/shuman-shi` 已全數換成 `https://shifu-shuman.org/`（今晚排程跑了 44 支，其餘先前完成，0 失敗）。
+2. **法語問心題庫補齊**：`dharma-ask.json` 511 筆（補進 2 支新短片）。
+3. **清掉三個沒被引用的超大 PNG**（共 5.7MB）。
+4. **首頁與書封圖片壓縮**：banner 84KB、法訊海報 84/81/81KB、英文書 63KB、中文書 41KB（原 163–344KB）。
+5. **新增「八十八佛迎春祈福法會」海報**：首頁「最新法訊」最上方＋`dharma-events.html`「正在進行的活動」最上方。圖檔 `images/poster-88buddhas.jpg`（937×1678，203KB）。
+
+## 🚦 目前狀態
+
+- 網站線上正常：首頁、法訊、覺音、覺文、覺見、著作、短開示、法語問心、六祖壇經、隱私、英文頁全部 200。
+- 「與師父對話」正常（Gemini 為主、Groq 備援，回覆附出處）。
+- 首頁與 34 個頁面的導覽一致（見額法師 ▼、佛法覺音 ▼ 各含子項）。
+- 無未 commit 的變更。
+
+## ➡️ 下一步（建議）
+
+1. **短開示上架補齊**：網站 36 支、頻道 105 支。若要全上，需下載→壓 540p→產封面→更新 `shorts.json`（每支 3–7MB）。
+2. **逐字稿做成公開文章**：`E:\誌麟\見額法師\arcrun知識庫` 有 233 份，可產出 SEO 頁面（參考 `platform-sutra` 的做法）。
+3. 每月健檢：死連結、sitemap、GA/Search Console 數據（使用者主動喊才做）。
+
+## ⚠️ 注意事項（換電腦必看）
+
+- **知識庫不在版控**：`_kb/chunks.json` 被 gitignore。換電腦要重跑
+  `python tools\build_kb.py`（需要 `E:\誌麟\見額法師\arcrun知識庫` 的 233 份 .md），
+  再把產出的 `_kb\chunks.json` 複製到 Netlify 部署目錄的 `kb\` 下一起部署。
+- **Netlify 部署指令**（手動 zip 部署不會編譯函式，一定用 CLI）：
+  ```
+  npx netlify-cli deploy --prod --site 08d6e96c-ea65-44da-a260-a1c5732efd47 ^
+    --dir <含 kb/chunks.json 的目錄> --functions netlify\functions
+  ```
+- **YouTube API 授權**：`client_secrets.json` 在 `E:\誌麟\見額法師\2026\`；
+  OAuth token 在 `C:\Users\USER\AppData\Local\Temp\opencode\ytupd\token.json`（暫存，重開機可能被清）。
+  換電腦要重跑 `upload.py --auth-only`，並確認授權時選的是「殊曼讀心-見額法師」頻道（不是個人頻道）。
+  每日配額 10,000 點，每次更新影片說明扣 50 點（約 200 支/天）。
+- **排程已結束**：`aut_23e738434001KaS2GOm6c70ReI`（19:00 YouTube 續跑）狀態為 done，不會再跑。
+- **資安**：使用過兩組 Netlify Personal Access Token，請確認都已在
+  https://app.netlify.com/user/applications#personal-access-tokens 撤銷。
+  `GEMINI_API_KEY` 保存在 Netlify 環境變數，**不需要**放進 repo。
+
+## 🕐 最後更新
+
+2026-12-04 20:10（OpenCode Agent @ LAPTOP-L6AUO02G）｜Git push：✅ 已推
