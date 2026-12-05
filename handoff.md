@@ -45,3 +45,10 @@
 ## 🕐 最後更新
 
 2026-12-04 20:10（OpenCode Agent @ LAPTOP-L6AUO02G）｜Git push：✅ 已推
+
+## 🆕 2026-12-05 補充
+
+- AI 搜尋優化已上線：`robots.txt` 開放 AI 爬蟲、新增 `llms.txt`、`faq.html` 加 FAQPage、覺文 7 篇加 Article。
+- Bing Webmaster 已由使用者完成驗證與索引提交。
+- **曾誤將 `docs/app-評估方案.md` 提交到公開 repo，已改寫歷史並強制推送移除（`9f3cbe0`）**。
+  另一台電腦若已 pull 過舊版本，請執行：`git fetch origin && git reset --hard origin/main`。
