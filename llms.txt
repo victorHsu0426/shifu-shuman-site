@@ -9,6 +9,7 @@
 - [首頁](https://shifu-shuman.org/)：網站入口，含法語問心、最新法訊與短開示
 - [見額法師](https://shifu-shuman.org/about-me.html)：法師生平、學歷、著作與發願
 - [法訊](https://shifu-shuman.org/dharma-events.html)：弘法行事曆、共修與法會報名
+- [法華經全景（12 集）](https://shifu-shuman.org/talks/)：逐品導讀，每集有章節時間碼與逐字稿
 - [佛法覺音](https://shifu-shuman.org/dharma-talks.html)：19 個講經播放清單，分入門首選、法華經系列、經典系列、戒律威儀、英文開示、專題
 - [六祖壇經講座](https://shifu-shuman.org/platform-sutra.html)：七集完整講座，每集含章節時間碼與逐字稿
 - [法語問心](https://shifu-shuman.org/ask.html)：輸入生活煩惱，從 500 多部開示中找出最相關的三部影片與片段

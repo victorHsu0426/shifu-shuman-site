@@ -8,3 +8,10 @@ _kb/
 
 # 個人評估文件，不公開
 docs/app-評估方案.md
+
+# 影片字幕快取（可重新抓取）
+_talk_cache/
+
+# 尚未排入批次的樣板頁
+/talks/FHAU5TBOLxo.html
+/talks/8zmfVFPv6X0.html

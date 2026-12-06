@@ -18,8 +18,9 @@ from urllib.parse import quote
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://shifu-shuman.org/'
 
-# 舊版或重複頁面，不進搜尋
+# 舊版或重複頁面，不進搜尋；尚未上線的樣板頁也先排除
 SKIP_FILES = {'faxun.html', 'jiane.html', 'juejian.html', 'juelv.html', 'jueyin.html'}
+SKIP_REL = {'talks/FHAU5TBOLxo.html', 'talks/8zmfVFPv6X0.html'}
 SKIP_RE = re.compile(r'-LAPTOP-[A-Z0-9]+\.(html|md)$|\.sync-conflict', re.I)
 
 CATEGORY = {
@@ -61,6 +62,8 @@ def category_of(rel):
         return '殊曼覺文'
     if rel.startswith('platform-sutra/'):
         return '六祖壇經'
+    if rel.startswith('talks/'):
+        return '法華經全景'
     return CATEGORY.get(rel, '網站頁面')
 
 
@@ -101,7 +104,8 @@ def main():
     for path in sorted(glob.glob(os.path.join(ROOT, '**', '*.html'), recursive=True)):
         rel = os.path.relpath(path, ROOT)
         base = os.path.basename(rel)
-        if base in SKIP_FILES or SKIP_RE.search(rel):
+        rel_key = rel.replace('\\', '/')
+        if base in SKIP_FILES or rel_key in SKIP_REL or SKIP_RE.search(rel):
             continue
         try:
             e = page_entry(path, rel)
