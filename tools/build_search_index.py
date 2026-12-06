@@ -19,7 +19,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://shifu-shuman.org/'
 
 # 舊版或重複頁面，不進搜尋；尚未上線的樣板頁也先排除
-SKIP_FILES = {'faxun.html', 'jiane.html', 'juejian.html', 'juelv.html', 'jueyin.html'}
+SKIP_FILES = {'404.html', 'faxun.html', 'jiane.html', 'juejian.html', 'juelv.html', 'jueyin.html'}
 SKIP_REL = {'talks/FHAU5TBOLxo.html', 'talks/8zmfVFPv6X0.html', 'platform-sutra.html'}
 SKIP_RE = re.compile(r'-LAPTOP-[A-Z0-9]+\.(html|md)$|\.sync-conflict', re.I)
 

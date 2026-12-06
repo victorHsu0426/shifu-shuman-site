@@ -83,3 +83,9 @@
 - 六祖壇經七集頁保留原網址（`platform-sutra/0N-*.html`），改為站內播放器，章節與字幕時間碼可直接跳秒；麵包屑與結構化資料改指 `talks/liuzu.html`。
 - 舊 `platform-sutra.html` 已下架，改成 noindex 轉址到 `talks/liuzu.html`（若要完全 404 再處理）。
 - 導覽列、佛法覺音卡片、sitemap（68 條）、llms.txt、搜尋索引（610 筆）都已更新。
+
+## 🆕 2026-12-06 404 頁與六祖壇經去英文
+
+- 新增 `404.html`（GitHub Pages 自訂 404）：法語「不在乎，不要怕」、回首頁／單集導讀／法語問心／全站搜尋、熱門連結。
+- 刪除 `platform-sutra.html`（不再轉址，舊網址直接 404）。
+- 六祖壇經七集頁移除「English summary」，系列頁移除英文簡介。

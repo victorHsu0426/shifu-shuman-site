@@ -236,3 +236,18 @@ footer{border-top:1px solid var(--line);padding:28px var(--pad);text-align:cente
 button.tt{border:0;background:none;padding:0;font:inherit;color:var(--accent-d);cursor:pointer}
 button.tt:hover{text-decoration:underline}
 .talk-card .desc{display:block;font-size:.82rem;color:var(--muted);line-height:1.6;margin-top:4px}
+
+/* 404 頁 */
+.nf{max-width:640px;margin:5vh auto 4vh;text-align:center;padding:0 16px}
+.nf-code{font-size:3.6rem;letter-spacing:.22em;color:#e8dfcd;font-weight:800;margin:0 0 2px;line-height:1}
+.nf h1{font-size:1.45rem;margin:6px 0 10px}
+.nf-lead{color:var(--muted);line-height:2;margin:0 0 6px}
+.nf-quote{margin:26px auto;padding:16px 20px;border-left:3px solid var(--accent);background:#fdfbf6;
+  border-radius:8px;font-size:1.08rem;text-align:left}
+.nf-quote cite{display:block;margin-top:6px;font-size:.8rem;color:var(--muted);font-style:normal;text-align:right}
+.nf-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:22px 0 18px}
+.nf-actions .btn{margin:0}
+.nf-links{font-size:.85rem;color:var(--muted);display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.nf-links a{color:var(--accent-d);text-decoration:none}
+.nf-links a:hover{text-decoration:underline}
+.nf-note{font-size:.8rem;color:var(--muted);margin-top:26px}
