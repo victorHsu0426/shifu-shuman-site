@@ -109,3 +109,9 @@
 - 新容器已發布版本 2：Google Analytics 代碼（G-JK6HMTMMSF，Initialization - All Pages）＋ GA4 事件標籤（事件名稱 `{{Event}}`，觸發條件為自訂事件 regex）。
 - 轉送事件：video_start、chapter_jump、video_play、ask_search、site_search_click、outbound_click、lang_toggle、page_404。
 - 全站 76 頁與 `tools/gtm.py` 均已更新；舊 ID 無殘留。
+
+## 🆕 2026-12-06 GTM 事件參數（版本 3）
+
+- 容器 GTM-TVX7VCGR 發布版本 3：新增資料層變數 `DLV - video_id`、`DLV - social_network`、`DLV - link_domain`。
+- GA4 事件標籤加入三個事件參數，值分別對應上述變數；之後可在 GA4 依影片、社群平台、外連網域分析。
+- 其餘參數（chapter_time、method、results、result_category、video_file）尚未加入，需要時再補。
