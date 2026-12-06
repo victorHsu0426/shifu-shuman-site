@@ -96,3 +96,9 @@
 - 全站 76 頁已更新，GTM 容器 `GTM-MZXHTLMV`；移除原本混用 gtag 的寫法。
 - 本機實測：dataLayer 收到 gtm.js／gtm.dom／gtm.load，`google_tag_manager` 正常載入。
 - 待辦（使用者端）：GTM 後台建立 GA4 設定標籤並發布，才會開始收資料。
+
+## 🆕 2026-12-06 GA4 事件追蹤
+
+- 新增 `js/track.js`（全站 76 頁已注入）：outbound_click、video_start、chapter_jump、video_play、ask_search（只記方法與結果數，不記問題文字）、site_search_click、lang_toggle、page_404。
+- 事件推入 dataLayer，需在 GTM 容器建立對應的「GA4 事件」標籤才會進 GA4。
+- 注意：網站使用的 GTM-MZXHTLMV 不在目前可登入的三個 GTM 帳號內；自有容器為 GTM-TVX7VCGR（shifu-shuman，目前空白）。
