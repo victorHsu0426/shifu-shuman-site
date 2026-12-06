@@ -52,3 +52,11 @@
 - Bing Webmaster 已由使用者完成驗證與索引提交。
 - **曾誤將 `docs/app-評估方案.md` 提交到公開 repo，已改寫歷史並強制推送移除（`9f3cbe0`）**。
   另一台電腦若已 pull 過舊版本，請執行：`git fetch origin && git reset --hard origin/main`。
+
+## 🆕 2026-12-06 全站搜尋與字級
+
+- 新增 `js/site.js`：全站搜尋（站內頁面＋511 筆法語問心＋37 支短開示，索引 `search-index.json` 共 585 筆）與字級四段（17／18.5／20／22px，localStorage 記憶）。
+- 重建搜尋索引：`python tools\build_search_index.py`；把腳本注入新頁面：`python tools\add_site_tools.py`（新增頁面後記得跑一次）。
+- 新增第二批常見煩惱 4 篇：`relationship`、`money`、`parenting`、`illness`。
+- 清掉 OneDrive 同步衝突副本（`*-LAPTOP-L6AUO02G`，含 `.git` 內的殘留）。
+- 注意：`search-index.json` 要與頁面同步更新，否則搜尋會缺新頁。
