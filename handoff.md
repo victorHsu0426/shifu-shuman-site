@@ -76,3 +76,10 @@
 - 佛法覺音「天台教觀」卡改連 `talks/index.html#tiantai`；sitemap 66 條；搜尋索引 608 筆（法華 13、天台 10）；IndexNow 已送。
 - 天台各集 H1 為「天台宗五時八教要義（第 N 集）」，瀏覽器標題另加主題。
 - 下一批可選：金剛經 3 支、十善戒 3 支、華嚴（英文）3 支；或補無字幕影片的逐字稿。
+
+## 🆕 2026-12-06 單集導讀重構＋六祖壇經
+
+- `talks/` 改為三層：總覽 `talks/index.html` → 各系列 `fahua.html`（法華 12）、`tiantai.html`（天台 10）、`liuzu.html`（六祖壇經 7）。
+- 六祖壇經七集頁保留原網址（`platform-sutra/0N-*.html`），改為站內播放器，章節與字幕時間碼可直接跳秒；麵包屑與結構化資料改指 `talks/liuzu.html`。
+- 舊 `platform-sutra.html` 已下架，改成 noindex 轉址到 `talks/liuzu.html`（若要完全 404 再處理）。
+- 導覽列、佛法覺音卡片、sitemap（68 條）、llms.txt、搜尋索引（610 筆）都已更新。
