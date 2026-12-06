@@ -15,25 +15,28 @@ a{color:var(--accent-d)}
 header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);
   backdrop-filter:saturate(1.2) blur(6px);border-bottom:1px solid var(--line)}
 .nav{max-width:var(--maxw);margin:0 auto;padding:10px var(--pad);
-  display:flex;align-items:center;gap:12px}
-.brand{font-weight:800;font-size:1.118rem;color:var(--ink);text-decoration:none;line-height:1.2;margin-right:auto}
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:1.118rem;color:var(--ink);text-decoration:none;line-height:1.2;margin-right:auto;order:1}
 .brand small{display:block;font-size:.706rem;color:var(--muted);font-weight:400}
 #menu-toggle{display:none}
-.menu-btn{display:inline-flex;align-items:center;justify-content:center;
-  width:44px;height:44px;font-size:1.412rem;line-height:1;cursor:pointer;
-  border:1px solid var(--line);border-radius:10px;background:#fff;user-select:none}
-nav.links{display:none;width:100%;padding:6px 0 10px}
+.nav-tools{display:flex;align-items:center;gap:6px;order:2}
+.menu-btn{display:inline-flex;align-items:center;justify-content:center;order:3;
+  width:38px;height:38px;font-size:1.3rem;line-height:1;cursor:pointer;margin-left:4px;
+  border:1px solid var(--line);border-radius:8px;background:#fff;user-select:none}
+nav.links{display:none;width:100%;padding:6px 0 10px;order:4}
 nav.links a{display:block;padding:12px 4px;font-size:1rem;color:var(--ink);
   text-decoration:none;border-top:1px solid var(--line)}
 nav.links a:first-child{border-top:0}
 #menu-toggle:checked ~ nav.links{display:block}
-.nav{flex-wrap:wrap}
 @media(min-width:860px){
   .menu-btn{display:none}
-  .nav{flex-wrap:nowrap}
-  nav.links{display:flex !important;width:auto;gap:2px 16px;padding:0;font-size:.882rem;flex-wrap:wrap;justify-content:flex-end}
-  nav.links a{display:inline;padding:6px 2px;border:0}
+  .nav{flex-wrap:nowrap;gap:10px}
+  .brand{order:1;margin-right:auto}
+  nav.links{order:2;display:flex !important;width:auto;gap:0 12px;padding:0;
+    font-size:.882rem;flex-wrap:nowrap;align-items:center;white-space:nowrap;justify-content:flex-end}
+  nav.links a{display:inline-block;padding:6px 2px;border:0;white-space:nowrap}
   nav.links a:hover{color:var(--accent);text-decoration:underline}
+  .nav-tools{order:3;margin-left:8px}
 }
 
 /* ---------- 下拉選單 ---------- */
@@ -111,17 +114,14 @@ footer{border-top:1px solid var(--line);padding:28px var(--pad);text-align:cente
 }
 
 /* ---------- 全站工具：搜尋 / 字級 ---------- */
-.nav-tools{display:flex;align-items:center;gap:6px}
-.tool-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;white-space:nowrap;
-  min-width:40px;height:40px;padding:0 10px;border:1px solid var(--line);border-radius:10px;
-  background:#fff;color:var(--ink);font:inherit;font-size:.882rem;line-height:1;cursor:pointer}
-.tool-btn:hover,.tool-btn:focus-visible{border-color:var(--accent);color:var(--accent-d);outline:none}
-.tool-btn svg{width:19px;height:19px;flex:none}
-.sh-aa{font-weight:700;font-size:1.059rem;letter-spacing:0}
-@media(max-width:859px){
-  .tool-btn{width:40px;padding:0}
-  .tool-btn .tool-txt{display:none}
-}
+.nav-tools{display:flex;align-items:center;gap:6px;flex:none}
+.tool-btn{display:inline-flex;align-items:center;justify-content:center;flex:none;
+  width:34px;height:34px;padding:0;border:1px solid var(--line);border-radius:8px;
+  background:#fff;color:var(--ink);font:inherit;cursor:pointer;transition:all .15s;line-height:1}
+.tool-btn:hover,.tool-btn:focus-visible{border-color:var(--accent);color:var(--accent-d);background:#fbf8f2;outline:none}
+.tool-btn svg{width:16px;height:16px;flex:none}
+.sh-aa{font-weight:700;font-size:.88rem;line-height:1}
+.tool-btn .tool-txt{display:none}
 
 /* 字級提示 */
 .sh-toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,10px);z-index:300;
