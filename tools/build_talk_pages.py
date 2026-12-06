@@ -553,7 +553,7 @@ NAV = ('<header><div class="nav"><a class="brand" href="../index.html">殊曼讀
        '<a href="../about-me.html">見額法師簡介</a><a href="../books.html">出版著作</a></span></span>'
        '<a href="../dharma-events.html">法訊</a>'
        '<span class="has-sub"><a href="../dharma-talks.html">佛法覺音</a><span class="submenu">'
-       '<a href="../dharma-talks.html">佛法覺音總覽</a><a href="../platform-sutra.html">六祖壇經系列</a>'
+       '<a href="../dharma-talks.html">佛法覺音總覽</a><a href="liuzu.html">六祖壇經系列</a>'
        '<a href="../shorts.html">短開示</a><a href="../ask.html">法語問心</a><a href="../chat.html">與師父對話</a></span></span>'
        '<a href="../pilgrimage.html">菩薩覺旅</a><a href="../articles/index.html">殊曼覺文</a>'
        '<a href="../faq.html">菩提覺見</a><a href="../wallpaper.html">法語桌布</a>'
