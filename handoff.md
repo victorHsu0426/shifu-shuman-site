@@ -68,3 +68,11 @@
 - 佛法覺音「法華經全景」卡片改連站內 `talks/index.html`；sitemap 增至 56 條；`llms.txt` 已加入系列連結；全站 `style.css?v=3`。
 - 兩頁「不在乎不要怕」樣板（FHAU5TBOLxo、8zmfVFPv6X0）暫未上線，已列 gitignore。
 - 下一批：天台宗五時八教 10 支（字幕已確認有 zh-Hant），META 補摘要即可。
+
+## 🆕 2026-12-06 天台宗五時八教 10 集
+
+- `talks/` 新增 10 頁（elxsPIknoR8、inhcEkU9R4M、Rv0GN6NIbnI、X6LyKOhq1c0、uF2KilLJuvc、dJpr4ct1BjA、HTstIxhZPNI、ylCrVlNRb4g、okdmsqwEFJk、dEVSI1bad5Q）。
+- `talks/index.html` 改為雙系列總覽：法華 12 集、天台 10 集。
+- 佛法覺音「天台教觀」卡改連 `talks/index.html#tiantai`；sitemap 66 條；搜尋索引 608 筆（法華 13、天台 10）；IndexNow 已送。
+- 天台各集 H1 為「天台宗五時八教要義（第 N 集）」，瀏覽器標題另加主題。
+- 下一批可選：金剛經 3 支、十善戒 3 支、華嚴（英文）3 支；或補無字幕影片的逐字稿。
