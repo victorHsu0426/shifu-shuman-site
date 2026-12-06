@@ -20,7 +20,7 @@ SITE = 'https://shifu-shuman.org/'
 
 # 舊版或重複頁面，不進搜尋；尚未上線的樣板頁也先排除
 SKIP_FILES = {'faxun.html', 'jiane.html', 'juejian.html', 'juelv.html', 'jueyin.html'}
-SKIP_REL = {'talks/FHAU5TBOLxo.html', 'talks/8zmfVFPv6X0.html'}
+SKIP_REL = {'talks/FHAU5TBOLxo.html', 'talks/8zmfVFPv6X0.html', 'platform-sutra.html'}
 SKIP_RE = re.compile(r'-LAPTOP-[A-Z0-9]+\.(html|md)$|\.sync-conflict', re.I)
 
 CATEGORY = {
@@ -58,6 +58,14 @@ def clean_title(t):
 
 def category_of(rel):
     rel = rel.replace('\\', '/')
+    FIXED = {
+        'talks/index.html': '單集導讀',
+        'talks/fahua.html': '法華經全景',
+        'talks/tiantai.html': '天台宗五時八教',
+        'talks/liuzu.html': '六祖壇經',
+    }
+    if rel in FIXED:
+        return FIXED[rel]
     if rel.startswith('articles/'):
         return '殊曼覺文'
     if rel.startswith('platform-sutra/'):

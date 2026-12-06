@@ -541,6 +541,11 @@ META = {
     },
 }
 
+SERIES_INFO = {
+    '法華經全景': {'slug': 'fahua.html', 'desc': '從一佛乘思想，逐品走過二十八品：火宅、窮子、藥草、化城、衣珠，到普門品與普賢勸發品。'},
+    '天台宗五時八教': {'slug': 'tiantai.html', 'desc': '從五時八教的判教，進入化儀四教、化法四教（藏通別圓），最後談權實與蓮華喻。'},
+}
+
 NAV = ('<header><div class="nav"><a class="brand" href="../index.html">殊曼讀心<small>shifu-shuman.org</small></a>'
        '<input type="checkbox" id="menu-toggle"><label for="menu-toggle" class="menu-btn" aria-label="選單">☰</label>'
        '<nav class="links"><a href="../index.html">首頁</a>'
@@ -576,7 +581,7 @@ TPL = '''<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta n
 </head><body>
 {nav}
 <main>
-<div class="crumb"><a href="../index.html">首頁</a> › <a href="../dharma-talks.html">佛法覺音</a> › <a href="../dharma-talks.html">{series}</a> › {ep}</div>
+<div class="crumb"><a href="../index.html">首頁</a> › <a href="../dharma-talks.html">佛法覺音</a> › <a href="{series_href}">{series}</a> › {ep}</div>
 <article class="card talk">
 <p class="talk-series">{series}｜{ep}</p>
 <h1>{title}</h1>
@@ -757,7 +762,8 @@ def build(vid, meta):
     page_title = meta.get('page_title') or ('%s｜%s %s｜殊曼讀心' % (meta['title'], meta['series'], meta['ep']))
     page = TPL.format(
         title=meta['title'], page_title=page_title,
-        series=meta['series'], ep=meta['ep'], desc=meta['desc'], url=url,
+        series=meta['series'], series_href=SERIES_INFO.get(meta['series'], {}).get('slug', '../dharma-talks.html'),
+        ep=meta['ep'], desc=meta['desc'], url=url,
         id=vid, upload=meta['upload'], dur=meta['dur'], lead=meta['lead'],
         points=points, chapters=chapters, transcript=transcript,
         trlen='{:,}'.format(trlen), series_nav=series_nav,
@@ -784,16 +790,62 @@ def _cards(series):
     return out, len(items)
 
 
-def build_index():
-    fahua_cards, fahua_n = _cards('法華經全景')
-    tt_cards, tt_n = _cards('天台宗五時八教')
+def build_series(series):
+    info = SERIES_INFO[series]
+    cards, n = _cards(series)
+    url = SITE + 'talks/' + info['slug']
     page = '''<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>單集導讀｜法華經全景・天台宗五時八教｜殊曼讀心</title><meta name="theme-color" content="#faf7f0">
-<meta name="description" content="見額法師單集導讀：法華經全景 12 集、天台宗五時八教 10 集。每一集附章節時間碼與逐字稿，可依主題跳著看。">
+<title>{series}｜{n} 集｜殊曼讀心</title><meta name="theme-color" content="#faf7f0">
+<meta name="description" content="{desc} 共 {n} 集，每集附章節時間碼與逐字稿。">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{series}｜{n} 集｜殊曼讀心">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="https://i.ytimg.com/vi/{first}/maxresdefault.jpg">
+<link rel="stylesheet" href="../style.css?v=3">
+<script src="../js/site.js" defer></script>
+</head><body>
+{nav}
+<main>
+<div class="crumb"><a href="../index.html">首頁</a> › <a href="../dharma-talks.html">佛法覺音</a> › <a href="index.html">單集導讀</a> › {series}</div>
+<div class="card">
+<p class="talk-series">系列</p>
+<h1 style="font-size:1.5rem;line-height:1.45;margin:6px 0 4px">{series}</h1>
+<p class="talk-meta">見額法師講授 · 共 {n} 集</p>
+<p class="talk-lead">{desc}</p>
+<div class="talk-grid">{cards}</div>
+<p class="talk-note">各集逐字稿取自影片字幕，未經人工校對，法義以影片為準。</p>
+<p><a class="btn" href="index.html">回單集導讀</a><a class="btn" href="../dharma-talks.html">回佛法覺音</a></p>
+</div>
+</main>
+<footer>Copyright © 2026 殊曼讀心<br>Email : buddhaworld2000@gmail.com</footer>
+</body></html>
+'''.format(series=series, n=n, desc=info['desc'], url=url,
+             first=next(v for v, m in META.items() if m['series'] == series),
+             nav=NAV, cards=cards)
+    open(os.path.join(OUT, info['slug']), 'w', encoding='utf-8').write(page)
+    print('寫入 talks/%s（%s，%d 集）' % (info['slug'], series, n))
+
+
+def build_hub():
+    def card(href, title, count, desc):
+        return ('<a class="series-card" href="%s"><span class="series-eyebrow">系列</span>'
+                '<b>%s</b><span class="series-count">%s</span><span class="series-desc">%s</span>'
+                '<span class="series-more">進入系列 →</span></a>') % (href, title, count, desc)
+
+    cards = (
+        card('fahua.html', '法華經全景', '12 集', SERIES_INFO['法華經全景']['desc'])
+        + card('tiantai.html', '天台宗五時八教', '10 集', SERIES_INFO['天台宗五時八教']['desc'])
+        + card('liuzu.html', '六祖壇經講座', '7 集', '從見性成佛、禪宗核心思想，到行由品與各品大綱，逐集讀《壇經》。')
+    )
+    page = '''<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>單集導讀｜殊曼讀心</title><meta name="theme-color" content="#faf7f0">
+<meta name="description" content="見額法師單集導讀：法華經全景 12 集、天台宗五時八教 10 集、六祖壇經 7 集。每集附章節時間碼與逐字稿。">
 <link rel="canonical" href="https://shifu-shuman.org/talks/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="單集導讀｜法華經全景・天台宗五時八教｜殊曼讀心">
-<meta property="og:description" content="法華經全景 12 集、天台宗五時八教 10 集，每集附章節時間碼與逐字稿。">
+<meta property="og:title" content="單集導讀｜殊曼讀心">
+<meta property="og:description" content="法華經全景、天台宗五時八教、六祖壇經，逐集導讀。">
 <meta property="og:url" content="https://shifu-shuman.org/talks/">
 <meta property="og:image" content="https://i.ytimg.com/vi/G_KniQ7W1Eg/maxresdefault.jpg">
 <link rel="stylesheet" href="../style.css?v=3">
@@ -805,32 +857,25 @@ def build_index():
 <div class="card">
 <p class="talk-series">單集導讀</p>
 <h1 style="font-size:1.5rem;line-height:1.45;margin:6px 0 4px">佛法覺音｜單集導讀</h1>
-<p class="talk-meta">見額法師講授 · 共 22 集</p>
-<p class="talk-lead">把長篇講座拆成單集：每一頁有摘要、章節時間碼、逐字稿，可以依主題跳著看，也可以從第一集順著看。先推出法華經全景與天台宗五時八教兩個系列。</p>
-
-<h2 id="fahua" style="margin:26px 0 4px">法華經全景（12 集）</h2>
-<p class="talk-meta">從一佛乘思想，逐品走過二十八品。</p>
-<div class="talk-grid">''' + fahua_cards + '''</div>
-
-<h2 id="tiantai" style="margin:34px 0 4px">天台宗五時八教（10 集）</h2>
-<p class="talk-meta">從五時八教的判教，進入藏通別圓與權實。</p>
-<div class="talk-grid">''' + tt_cards + '''</div>
-
-<p class="talk-note">各集逐字稿取自影片字幕，未經人工校對，法義以影片為準。</p>
+<p class="talk-lead">把長篇講座拆成單集：摘要、章節時間碼、逐字稿，可以依主題跳著看，也可以從第一集順著看。</p>
+<div class="series-grid">''' + cards + '''</div>
+<p class="talk-note">逐字稿取自影片字幕，未經人工校對，法義以影片為準。</p>
 </div>
 </main>
 <footer>Copyright © 2026 殊曼讀心<br>Email : buddhaworld2000@gmail.com</footer>
 </body></html>
 '''
     open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(page)
-    print('寫入 talks/index.html（法華 %d 集、天台 %d 集）' % (fahua_n, tt_n))
+    print('寫入 talks/index.html（系列總覽）')
 
 
 def main():
     os.makedirs(OUT, exist_ok=True)
     for vid, meta in META.items():
         build(vid, meta)
-    build_index()
+    for series in SERIES_INFO:
+        build_series(series)
+    build_hub()
 
 
 if __name__ == '__main__':
