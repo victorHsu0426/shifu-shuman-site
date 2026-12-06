@@ -73,6 +73,11 @@ def page_entry(path, rel):
     title = clean_title(m.group(1)) if m else rel
     md = re.search(r'<meta\s+name="description"\s+content="([^"]*)"', s, re.I)
     desc = strip_tags(md.group(1)) if md else ''
+    cat = category_of(rel)
+    if rel.replace('\\', '/').startswith('talks/'):
+        mc = re.search(r'<p class="talk-series">(.*?)｜', s)
+        if mc:
+            cat = strip_tags(mc.group(1))
     heads = re.findall(r'<h[12][^>]*>(.*?)</h[12]>', s, re.S | re.I)
     heads = [strip_tags(h) for h in heads[:6]]
     if not desc:
@@ -83,7 +88,7 @@ def page_entry(path, rel):
         't': title,
         'u': rel.replace('\\', '/'),
         'd': desc,
-        'c': category_of(rel),
+        'c': cat,
         'k': ' '.join(heads)[:240],
     }
 

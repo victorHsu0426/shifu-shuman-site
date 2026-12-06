@@ -322,6 +322,223 @@ META = {
         ],
         'prev': 'qKgGzFuFRro',
     },
+
+    # ---------- 天台宗五時八教 ----------
+    'elxsPIknoR8': {
+        'series': '天台宗五時八教', 'ep': '第 1 集',
+        'title': '天台宗五時八教要義（第 1 集）',
+        'page_title': '第 1 集：學佛與佛學、佛陀出世的本懷｜天台宗五時八教要義｜殊曼讀心',
+        'upload': '2025-10-03', 'dur': '1 小時 30 分', 'iso': 'PT1H30M43S',
+        'desc': '天台宗五時八教第一集：學佛與佛學的差別、佛陀出世的本懷、研經的工具與整門課的大綱。',
+        'lead': '第一集先談「為什麼要學天台」。從學佛與佛學的差別、佛陀出世的本懷，到研讀經典的工具與整門課的大綱，先把方向定清楚，再進五時八教。',
+        'points': [
+            '學佛是實踐，佛學是研究，兩者要並行。',
+            '佛陀出世的本懷，是開示悟入佛之知見。',
+            '研經需要工具與方法，不是憑感覺讀。',
+            '先看大綱，才知道五時八教在整體中的位置。',
+        ],
+        'yt': True,
+        'related': [
+            ('同系列', '第 2 集：根機、八教總說與智顗大師', 'inhcEkU9R4M.html'),
+            ('法語問心', '學佛、初心相關開示', '../ask.html?q=' + quote('學佛 初心')),
+            ('佛法覺音', '回到佛法覺音總覽', '../dharma-talks.html'),
+        ],
+        'next': 'inhcEkU9R4M',
+    },
+    'inhcEkU9R4M': {
+        'series': '天台宗五時八教', 'ep': '第 2 集',
+        'title': '天台宗五時八教要義（第 2 集）',
+        'page_title': '第 2 集：根機、八教總說與智顗大師｜天台宗五時八教要義｜殊曼讀心',
+        'upload': '2025-10-07', 'dur': '1 小時 45 分', 'iso': 'PT1H45M56S',
+        'desc': '天台宗五時八教第二集：眾生根機、化儀四教與化法四教的分類，以及智顗大師的生平、修行悟道與著述。',
+        'lead': '第二集建立骨架：眾生根機不同，所以佛說法有「化儀」與「化法」兩類八教；再介紹智者大師的生平、修行悟道與著述，讓理論有血有肉。',
+        'points': [
+            '根機有利鈍，法門有頓漸。',
+            '八教分「化儀四教」（頓、漸、祕密、不定）與「化法四教」（藏、通、別、圓）。',
+            '學五時八教的正確心態：不是分類癖，是為了判別藥方。',
+            '智顗大師的生平、修行悟道與著述。',
+        ],
+        'yt': True,
+        'related': [
+            ('同系列', '第 1 集：學佛與佛學、佛陀出世的本懷', 'elxsPIknoR8.html'),
+            ('同系列', '第 3 集：天台教學特色與五時（上）', 'Rv0GN6NIbnI.html'),
+            ('法語問心', '根機、契機相關開示', '../ask.html?q=' + quote('根機 契機')),
+        ],
+        'prev': 'elxsPIknoR8', 'next': 'Rv0GN6NIbnI',
+    },
+    'Rv0GN6NIbnI': {
+        'series': '天台宗五時八教', 'ep': '第 3 集',
+        'title': '天台宗五時八教要義（第 3 集）',
+        'page_title': '第 3 集：天台教學特色與五時（上）｜天台宗五時八教要義｜殊曼讀心',
+        'upload': '2025-10-14', 'dur': '1 小時 43 分', 'iso': 'PT1H43M0S',
+        'desc': '天台宗五時八教第三集：智顗大師的止觀著作、天台教學特色，以及五時中的華嚴時、鹿苑時、方等時。',
+        'lead': '第三集先談智者大師的止觀著作與天台教學特色，再進「五時」的前三時：華嚴時、鹿苑時（阿含）、方等時。五時不是時間表，而是佛陀教化的次第。',
+        'points': [
+            '智者大師的止觀著作，是天台實踐的根基。',
+            '天台教學特色：教觀雙美，判教與實修並重。',
+            '華嚴時：佛成道後先說大法，眾生卻聽不懂。',
+            '鹿苑時（阿含）：先說四諦，讓眾生有基礎。',
+            '方等時：彈偏斥小，引向大乘。',
+        ],
+        'yt': True,
+        'related': [
+            ('同系列', '第 2 集：根機、八教總說與智顗大師', 'inhcEkU9R4M.html'),
+            ('同系列', '第 4 集：般若時、法華涅槃時與五時譬喻', 'X6LyKOhq1c0.html'),
+            ('法語問心', '止觀、禪修相關開示', '../ask.html?q=' + quote('止觀 禪修')),
+        ],
+        'prev': 'inhcEkU9R4M', 'next': 'X6LyKOhq1c0',
+    },
+    'X6LyKOhq1c0': {
+        'series': '天台宗五時八教', 'ep': '第 4 集',
+        'title': '天台宗五時八教要義（第 4 集）',
+        'page_title': '第 4 集：般若時、法華涅槃時與五時譬喻｜天台宗五時八教要義｜殊曼讀心',
+        'upload': '2025-10-21', 'dur': '1 小時 41 分', 'iso': 'PT1H41M13S',
+        'desc': '天台宗五時八教第四集：般若時與法華涅槃時、通時的五時，以及乳酪生酥熟酥醍醐的五時譬喻。',
+        'lead': '第四集補齊五時的後二時：般若時與法華涅槃時；再談「通時」——五時不只按時間，也可通於一念，最後用譬喻把五時串起來。',
+        'points': [
+            '般若時：說空破執，為法華鋪路。',
+            '法華涅槃時：開權顯實，會三歸一。',
+            '「通時」：五時不只按時間，也通於一心的修證。',
+            '五時譬喻：乳、酪、生酥、熟酥、醍醐。',
+        ],
+        'yt': True,
+        'related': [
+            ('同系列', '第 3 集：天台教學特色與五時（上）', 'Rv0GN6NIbnI.html'),
+            ('同系列', '第 5 集：化儀四教與三教相', 'uF2KilLJuvc.html'),
+            ('法語問心', '般若、空性相關開示', '../ask.html?q=' + quote('般若 空性')),
+        ],
+        'prev': 'Rv0GN6NIbnI', 'next': 'uF2KilLJuvc',
+    },
+    'uF2KilLJuvc': {
+        'series': '天台宗五時八教', 'ep': '第 5 集',
+        'title': '天台宗五時八教要義（第 5 集）',
+        'page_title': '第 5 集：化儀四教與三教相｜天台宗五時八教要義｜殊曼讀心',
+        'upload': '2025-10-24', 'dur': '1 小時 41 分', 'iso': 'PT1H41M17S',
+        'desc': '天台宗五時八教第五集：化儀四教（頓、漸、祕密、不定），以及三教相的教門與觀門。',
+        'lead': '第五集講「化儀四教」：頓、漸、祕密、不定——這是佛陀教化眾生的方式；再談三教相的「教門」與「觀門」，把判教從名相帶回觀行。',
+        'points': [
+            '化儀四教談的是「怎麼教」，不是「教什麼」。',
+            '頓教直說大法，漸教次第引導。',
+            '祕密教與不定教：同席聞法，各自得益不同。',
+            '三教相：教門與觀門，判教要能回到自己的修行。',
+        ],
+        'yt': True,
+        'related': [
+            ('同系列', '第 4 集：般若時、法華涅槃時與五時譬喻', 'X6LyKOhq1c0.html'),
+            ('同系列', '第 6 集：化法四教（上）：藏教與通教', 'dJpr4ct1BjA.html'),
+            ('法語問心', '觀行、修行方法相關開示', '../ask.html?q=' + quote('觀行 修行方法')),
+        ],
+        'prev': 'X6LyKOhq1c0', 'next': 'dJpr4ct1BjA',
+    },
+    'dJpr4ct1BjA': {
+        'series': '天台宗五時八教', 'ep': '第 6 集',
+        'title': '天台宗五時八教要義（第 6 集）',
+        'page_title': '第 6 集：化法四教（上）：藏教與通教｜天台宗五時八教要義｜殊曼讀心',
+        'upload': '2025-10-28', 'dur': '1 小時 37 分', 'iso': 'PT1H37M40S',
+        'desc': '天台宗五時八教第六集：釋疑與禪宗密意，化法四教的藏教與通教，析空觀與體空觀。',
+        'lead': '第六集先解答學員的疑問，並談禪宗的密意，再進「化法四教」：藏教與通教。化法四教談的是「教什麼」，四教的分野在於對空性的體會。',
+        'points': [
+            '釋疑：把前面的問題釐清，才能繼續往前。',
+            '禪宗的密意：不立文字，不離文字。',
+            '藏教：說生滅四諦，修析空觀。',
+            '通教：說無生四諦，修體空觀，通前通後。',
+        ],
+        'yt': True,
+        'related': [
+            ('同系列', '第 5 集：化儀四教與三教相', 'uF2KilLJuvc.html'),
+            ('同系列', '第 7 集：化法四教（下）：別教與圓教', 'HTstIxhZPNI.html'),
+            ('法語問心', '空觀、四諦相關開示', '../ask.html?q=' + quote('空觀 四聖諦')),
+        ],
+        'prev': 'uF2KilLJuvc', 'next': 'HTstIxhZPNI',
+    },
+    'HTstIxhZPNI': {
+        'series': '天台宗五時八教', 'ep': '第 7 集',
+        'title': '天台宗五時八教要義（第 7 集）',
+        'page_title': '第 7 集：化法四教（下）：別教與圓教｜天台宗五時八教要義｜殊曼讀心',
+        'upload': '2025-10-31', 'dur': '1 小時 52 分', 'iso': 'PT1H52M12S',
+        'desc': '天台宗五時八教第七集：化法四教的別教與圓教，次第三觀與一心三觀，煩惱即菩提。',
+        'lead': '第七集講化法四教的後二教：別教與圓教。別教次第修證，圓教圓融無礙；差別在於能不能「即」——煩惱即菩提、生死即涅槃。',
+        'points': [
+            '別教：次第三觀，歷別而修。',
+            '圓教：一心三觀，圓融相即。',
+            '圓教的「即」：不是把煩惱變成菩提，是當下體會。',
+            '四教不是四個宗派，是四種根機與教法。',
+        ],
+        'yt': True,
+        'related': [
+            ('同系列', '第 6 集：化法四教（上）：藏教與通教', 'dJpr4ct1BjA.html'),
+            ('同系列', '第 8 集：化法四教的對照（一）', 'ylCrVlNRb4g.html'),
+            ('法語問心', '一心三觀相關開示', '../ask.html?q=' + quote('一心三觀 圓教')),
+        ],
+        'prev': 'dJpr4ct1BjA', 'next': 'ylCrVlNRb4g',
+    },
+    'ylCrVlNRb4g': {
+        'series': '天台宗五時八教', 'ep': '第 8 集',
+        'title': '天台宗五時八教要義（第 8 集）',
+        'page_title': '第 8 集：化法四教的對照（一）｜天台宗五時八教要義｜殊曼讀心',
+        'upload': '2025-12-02', 'dur': '1 小時 52 分', 'iso': 'PT1H52M47S',
+        'desc': '天台宗五時八教第八集：從教義特色、見道、空有、邊中、我與無我、斷惑、煩惱菩提、發心八個角度對照藏通別圓。',
+        'lead': '第八集用「對照」的方式，把藏通別圓從八個角度比一遍：教義特色、見道、空有、邊中、我與無我、斷惑方法、煩惱與菩提、發心。同一件事，四教看法不同。',
+        'points': [
+            '各宗派與五時八教可以對照，但不能硬套。',
+            '從「見道」看四教的深淺。',
+            '從「空／有」「邊／中」看四教的差異。',
+            '從「我／無我」與斷惑方法看修行路線。',
+            '從發心看：為什麼要成佛。',
+        ],
+        'yt': True,
+        'related': [
+            ('同系列', '第 7 集：化法四教（下）：別教與圓教', 'HTstIxhZPNI.html'),
+            ('同系列', '第 9 集：化法四教的對照（二）：四聖諦', 'okdmsqwEFJk.html'),
+            ('法語問心', '發心、菩提心相關開示', '../ask.html?q=' + quote('發心 菩提心')),
+        ],
+        'prev': 'HTstIxhZPNI', 'next': 'okdmsqwEFJk',
+    },
+    'okdmsqwEFJk': {
+        'series': '天台宗五時八教', 'ep': '第 9 集',
+        'title': '天台宗五時八教要義（第 9 集）',
+        'page_title': '第 9 集：化法四教的對照（二）：四聖諦｜天台宗五時八教要義｜殊曼讀心',
+        'upload': '2025-12-05', 'dur': '1 小時 49 分', 'iso': 'PT1H49M32S',
+        'desc': '天台宗五時八教第九集：以四聖諦（苦集滅道）對照四教，並談生死涅槃與佛身。',
+        'lead': '第九集換一個角度，用四聖諦（苦、集、滅、道）對照四教，再看生死與涅槃、佛身。同樣的四諦，四教的理解層層深入。',
+        'points': [
+            '苦諦：四教對「苦」的定義不同。',
+            '集諦：從見思惑到無明惑。',
+            '道諦：析空、體空、次第、圓融。',
+            '滅諦與生死涅槃：不住生死，不住涅槃。',
+            '佛身：法身、報身、應身。',
+        ],
+        'yt': True,
+        'related': [
+            ('同系列', '第 8 集：化法四教的對照（一）', 'ylCrVlNRb4g.html'),
+            ('同系列', '第 10 集：權實與蓮華喻', 'dEVSI1bad5Q.html'),
+            ('法語問心', '四聖諦相關開示', '../ask.html?q=' + quote('四聖諦 苦集滅道')),
+        ],
+        'prev': 'ylCrVlNRb4g', 'next': 'dEVSI1bad5Q',
+    },
+    'dEVSI1bad5Q': {
+        'series': '天台宗五時八教', 'ep': '第 10 集',
+        'title': '天台宗五時八教要義（第 10 集）',
+        'page_title': '第 10 集：權實與蓮華喻｜天台宗五時八教要義｜殊曼讀心',
+        'upload': '2025-12-09', 'dur': '1 小時 56 分', 'iso': 'PT1H56M13S',
+        'desc': '天台宗五時八教第十集：權與實、蓮華四喻（為蓮故華、華開蓮現、華落蓮成、蓮成亦落）、全性起修與總複習。',
+        'lead': '最後一集談「權」與「實」，用蓮華的成長作譬喻：為蓮故華（為實施權）、華開蓮現（開權顯實）、華落蓮成（廢權立實）、蓮成亦落（非權非實）。權實不二，性修一如。',
+        'points': [
+            '權是方便，實是究竟；沒有權，實說不出口。',
+            '為蓮故華：為實施權。',
+            '華開蓮現：開權顯實；華落蓮成：廢權立實。',
+            '蓮成亦落：非權非實，權實不二。',
+            '全性起修、性修不二：修行不離本性。',
+            '總複習五時八教，回到日常運用。',
+        ],
+        'yt': True,
+        'related': [
+            ('同系列', '第 9 集：化法四教的對照（二）：四聖諦', 'okdmsqwEFJk.html'),
+            ('法語問心', '權實、方便相關開示', '../ask.html?q=' + quote('方便 權實')),
+            ('佛法覺音', '回到佛法覺音總覽', '../dharma-talks.html'),
+        ],
+        'prev': 'okdmsqwEFJk',
+    },
 }
 
 NAV = ('<header><div class="nav"><a class="brand" href="../index.html">殊曼讀心<small>shifu-shuman.org</small></a>'
@@ -339,7 +556,7 @@ NAV = ('<header><div class="nav"><a class="brand" href="../index.html">殊曼讀
        '<button id="lang-toggle" class="lang-btn" aria-label="切換簡繁體">简</button></nav></div></header>')
 
 TPL = '''<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{title}｜{series} {ep}｜殊曼讀心</title><meta name="theme-color" content="#faf7f0">
+<title>{page_title}</title><meta name="theme-color" content="#faf7f0">
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="video.other">
@@ -537,8 +754,10 @@ def build(vid, meta):
         ],
     }
     transcript, trlen = get_transcript(meta)
+    page_title = meta.get('page_title') or ('%s｜%s %s｜殊曼讀心' % (meta['title'], meta['series'], meta['ep']))
     page = TPL.format(
-        title=meta['title'], series=meta['series'], ep=meta['ep'], desc=meta['desc'], url=url,
+        title=meta['title'], page_title=page_title,
+        series=meta['series'], ep=meta['ep'], desc=meta['desc'], url=url,
         id=vid, upload=meta['upload'], dur=meta['dur'], lead=meta['lead'],
         points=points, chapters=chapters, transcript=transcript,
         trlen='{:,}'.format(trlen), series_nav=series_nav,
@@ -551,23 +770,30 @@ def build(vid, meta):
     print('寫入 talks/%s.html（逐字稿 %d 字）' % (vid, trlen))
 
 
-def build_index():
-    items = [(vid, m) for vid, m in META.items() if m['series'] == '法華經全景']
+def _cards(series):
+    items = [(vid, m) for vid, m in META.items() if m['series'] == series]
     items.sort(key=lambda x: int(re.search(r'\d+', x[1]['ep']).group()))
-    cards = ''
+    out = ''
     for vid, m in items:
-        cards += ('<a class="talk-card" href="%s.html">'
-                  '<img src="https://i.ytimg.com/vi/%s/mqdefault.jpg" alt="%s" loading="lazy">'
-                  '<span class="body"><span class="ep">%s</span><b>%s</b><span class="dur">%s</span></span>'
-                  '</a>') % (vid, vid, html.escape(m['title']), m['ep'],
-                             html.escape(m['title']), m['dur'])
+        out += ('<a class="talk-card" href="%s.html">'
+                '<img src="https://i.ytimg.com/vi/%s/mqdefault.jpg" alt="%s" loading="lazy"'
+                ' onerror="this.src=\'https://i.ytimg.com/vi/%s/hqdefault.jpg\'">'
+                '<span class="body"><span class="ep">%s</span><b>%s</b><span class="dur">%s</span></span>'
+                '</a>') % (vid, vid, html.escape(m['title']), vid, m['ep'],
+                           html.escape(m['title']), m['dur'])
+    return out, len(items)
+
+
+def build_index():
+    fahua_cards, fahua_n = _cards('法華經全景')
+    tt_cards, tt_n = _cards('天台宗五時八教')
     page = '''<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>法華經全景｜十二集｜殊曼讀心</title><meta name="theme-color" content="#faf7f0">
-<meta name="description" content="見額法師《法華經全景》十二集：從一佛乘思想、二十八品綱要，到普門品與普賢勸發品。每集附章節時間碼與逐字稿。">
+<title>單集導讀｜法華經全景・天台宗五時八教｜殊曼讀心</title><meta name="theme-color" content="#faf7f0">
+<meta name="description" content="見額法師單集導讀：法華經全景 12 集、天台宗五時八教 10 集。每一集附章節時間碼與逐字稿，可依主題跳著看。">
 <link rel="canonical" href="https://shifu-shuman.org/talks/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="法華經全景｜十二集｜殊曼讀心">
-<meta property="og:description" content="見額法師《法華經全景》十二集，每集附章節時間碼與逐字稿。">
+<meta property="og:title" content="單集導讀｜法華經全景・天台宗五時八教｜殊曼讀心">
+<meta property="og:description" content="法華經全景 12 集、天台宗五時八教 10 集，每集附章節時間碼與逐字稿。">
 <meta property="og:url" content="https://shifu-shuman.org/talks/">
 <meta property="og:image" content="https://i.ytimg.com/vi/G_KniQ7W1Eg/maxresdefault.jpg">
 <link rel="stylesheet" href="../style.css?v=3">
@@ -575,13 +801,21 @@ def build_index():
 </head><body>
 ''' + NAV + '''
 <main>
-<div class="crumb"><a href="../index.html">首頁</a> › <a href="../dharma-talks.html">佛法覺音</a> › 法華經全景</div>
+<div class="crumb"><a href="../index.html">首頁</a> › <a href="../dharma-talks.html">佛法覺音</a> › 單集導讀</div>
 <div class="card">
-<p class="talk-series">法華經全景</p>
-<h1 style="font-size:1.5rem;line-height:1.45;margin:6px 0 4px">法華經全景｜十二集</h1>
-<p class="talk-meta">見額法師講授 · 共 12 集</p>
-<p class="talk-lead">從「眾生皆當作佛」的一佛乘思想開始，逐品走過二十八品：火宅、窮子、藥草、化城、衣珠，到〈普門品〉與〈普賢勸發品〉。每一集都附章節時間碼，可以依主題跳著看。</p>
-<div class="talk-grid">''' + cards + '''</div>
+<p class="talk-series">單集導讀</p>
+<h1 style="font-size:1.5rem;line-height:1.45;margin:6px 0 4px">佛法覺音｜單集導讀</h1>
+<p class="talk-meta">見額法師講授 · 共 22 集</p>
+<p class="talk-lead">把長篇講座拆成單集：每一頁有摘要、章節時間碼、逐字稿，可以依主題跳著看，也可以從第一集順著看。先推出法華經全景與天台宗五時八教兩個系列。</p>
+
+<h2 id="fahua" style="margin:26px 0 4px">法華經全景（12 集）</h2>
+<p class="talk-meta">從一佛乘思想，逐品走過二十八品。</p>
+<div class="talk-grid">''' + fahua_cards + '''</div>
+
+<h2 id="tiantai" style="margin:34px 0 4px">天台宗五時八教（10 集）</h2>
+<p class="talk-meta">從五時八教的判教，進入藏通別圓與權實。</p>
+<div class="talk-grid">''' + tt_cards + '''</div>
+
 <p class="talk-note">各集逐字稿取自影片字幕，未經人工校對，法義以影片為準。</p>
 </div>
 </main>
@@ -589,7 +823,7 @@ def build_index():
 </body></html>
 '''
     open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(page)
-    print('寫入 talks/index.html（%d 集）' % len(items))
+    print('寫入 talks/index.html（法華 %d 集、天台 %d 集）' % (fahua_n, tt_n))
 
 
 def main():
