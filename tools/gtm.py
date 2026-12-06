@@ -17,7 +17,7 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-GTM_ID = 'GTM-MZXHTLMV'
+GTM_ID = 'GTM-TVX7VCGR'
 
 GTM_HEAD = '''<!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':

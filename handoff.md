@@ -102,3 +102,10 @@
 - 新增 `js/track.js`（全站 76 頁已注入）：outbound_click、video_start、chapter_jump、video_play、ask_search（只記方法與結果數，不記問題文字）、site_search_click、lang_toggle、page_404。
 - 事件推入 dataLayer，需在 GTM 容器建立對應的「GA4 事件」標籤才會進 GA4。
 - 注意：網站使用的 GTM-MZXHTLMV 不在目前可登入的三個 GTM 帳號內；自有容器為 GTM-TVX7VCGR（shifu-shuman，目前空白）。
+
+## 🆕 2026-12-06 GTM 切換至自有容器
+
+- 網站 GTM 由不可登入的 `GTM-MZXHTLMV` 改為自有 `GTM-TVX7VCGR`（帳戶 shifu-shuman）。
+- 新容器已發布版本 2：Google Analytics 代碼（G-JK6HMTMMSF，Initialization - All Pages）＋ GA4 事件標籤（事件名稱 `{{Event}}`，觸發條件為自訂事件 regex）。
+- 轉送事件：video_start、chapter_jump、video_play、ask_search、site_search_click、outbound_click、lang_toggle、page_404。
+- 全站 76 頁與 `tools/gtm.py` 均已更新；舊 ID 無殘留。
