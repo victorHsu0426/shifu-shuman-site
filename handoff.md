@@ -60,3 +60,11 @@
 - 新增第二批常見煩惱 4 篇：`relationship`、`money`、`parenting`、`illness`。
 - 清掉 OneDrive 同步衝突副本（`*-LAPTOP-L6AUO02G`，含 `.git` 內的殘留）。
 - 注意：`search-index.json` 要與頁面同步更新，否則搜尋會缺新頁。
+
+## 🆕 2026-12-06 法華經全景 12 集單集頁
+
+- 新增 `talks/<youtube-id>.html` 12 頁與 `talks/index.html` 系列總覽；每頁含章節時間碼、逐字稿（收合）、上一集／下一集、VideoObject＋BreadcrumbList。
+- 工具：`tools/fetch_talk_transcript.py`（抓 YouTube 上傳的 zh-Hant 字幕，快取在 `_talk_cache/`，已 gitignore）、`tools/build_talk_pages.py`（摘要與重點寫在 META，重跑即可重建）。
+- 佛法覺音「法華經全景」卡片改連站內 `talks/index.html`；sitemap 增至 56 條；`llms.txt` 已加入系列連結；全站 `style.css?v=3`。
+- 兩頁「不在乎不要怕」樣板（FHAU5TBOLxo、8zmfVFPv6X0）暫未上線，已列 gitignore。
+- 下一批：天台宗五時八教 10 支（字幕已確認有 zh-Hant），META 補摘要即可。
