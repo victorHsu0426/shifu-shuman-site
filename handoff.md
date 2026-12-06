@@ -89,3 +89,10 @@
 - 新增 `404.html`（GitHub Pages 自訂 404）：法語「不在乎，不要怕」、回首頁／單集導讀／法語問心／全站搜尋、熱門連結。
 - 刪除 `platform-sutra.html`（不再轉址，舊網址直接 404）。
 - 六祖壇經七集頁移除「English summary」，系列頁移除英文簡介。
+
+## 🆕 2026-12-06 Google Tag Manager 標準安裝
+
+- 新增 `tools/gtm.py`：把全站換成標準 GTM 片段（head + body noscript），可重複執行；`build_talk_pages.py` 產頁後會自動套用。
+- 全站 76 頁已更新，GTM 容器 `GTM-MZXHTLMV`；移除原本混用 gtag 的寫法。
+- 本機實測：dataLayer 收到 gtm.js／gtm.dom／gtm.load，`google_tag_manager` 正常載入。
+- 待辦（使用者端）：GTM 後台建立 GA4 設定標籤並發布，才會開始收資料。

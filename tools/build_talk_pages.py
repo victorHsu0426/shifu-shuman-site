@@ -14,7 +14,11 @@ import html
 import json
 import os
 import re
+import sys
 from urllib.parse import quote
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from gtm import ensure_gtm  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'talks')
@@ -773,6 +777,7 @@ def build(vid, meta):
     )
     path = os.path.join(OUT, vid + '.html')
     open(path, 'w', encoding='utf-8').write(page)
+    ensure_gtm(path)
     print('寫入 talks/%s.html（逐字稿 %d 字）' % (vid, trlen))
 
 
@@ -825,6 +830,7 @@ def build_series(series):
              first=next(v for v, m in META.items() if m['series'] == series),
              nav=NAV, cards=cards)
     open(os.path.join(OUT, info['slug']), 'w', encoding='utf-8').write(page)
+    ensure_gtm(os.path.join(OUT, info['slug']))
     print('寫入 talks/%s（%s，%d 集）' % (info['slug'], series, n))
 
 
@@ -866,6 +872,7 @@ def build_hub():
 </body></html>
 '''
     open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(page)
+    ensure_gtm(os.path.join(OUT, 'index.html'))
     print('寫入 talks/index.html（系列總覽）')
 
 
