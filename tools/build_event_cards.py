@@ -16,6 +16,7 @@ from datetime import datetime, timedelta, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGE = os.path.join(ROOT, 'dharma-events.html')
+PAGES = [PAGE, os.path.join(ROOT, 'index.html')]
 CID = 'fec3f8cbdd53c18c7491e976513039b98101574190a9e74c7249749249cd0470@group.calendar.google.com'
 URL = 'https://calendar.google.com/calendar/ical/%s/public/basic.ics' % CID
 TW = timezone(timedelta(hours=8))
@@ -156,13 +157,16 @@ def build_cards(events):
 def main():
     events = dedupe(fetch_events())
     block = build_cards(events)
-    s = open(PAGE, encoding='utf-8').read()
-    if '<!-- EVENTS:START -->' not in s:
-        raise SystemExit('找不到 EVENTS 標記')
-    s = re.sub(r'<!-- EVENTS:START -->.*?<!-- EVENTS:END -->',
-               '<!-- EVENTS:START -->\n' + block + '\n<!-- EVENTS:END -->', s, flags=re.S)
-    open(PAGE, 'w', encoding='utf-8').write(s)
-    print('已寫入 %d 場活動卡片' % min(len(events), MAX_EVENTS))
+    for page in PAGES:
+        s = open(page, encoding='utf-8').read()
+        if '<!-- EVENTS:START -->' not in s:
+            print('跳過（沒有標記）：', os.path.basename(page))
+            continue
+        s = re.sub(r'<!-- EVENTS:START -->.*?<!-- EVENTS:END -->',
+                   '<!-- EVENTS:START -->\n' + block + '\n<!-- EVENTS:END -->', s, flags=re.S)
+        open(page, 'w', encoding='utf-8').write(s)
+        print('已更新', os.path.basename(page))
+    print('共 %d 場活動' % min(len(events), MAX_EVENTS))
 
 
 if __name__ == '__main__':
