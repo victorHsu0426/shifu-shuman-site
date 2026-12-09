@@ -42,6 +42,9 @@
 .err{background:#fdf0ee;border:1px solid #e8c6c0;color:#8a3b31;border-radius:12px;padding:12px 14px;font-size:.92rem;margin:12px 0}
 .src{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line);font-size:.84rem;color:#6b6155}
 .src .k{font-weight:700;color:var(--accent-d);margin-right:6px}
+.src .k2{display:inline-block;font-size:11px;line-height:1.5;border:1px solid var(--line);border-radius:999px;
+  padding:0 6px;margin-right:6px;color:var(--accent-d);background:#fdfbf6}
+.src a{color:var(--accent-d);text-decoration:underline}
 .src ul{margin:4px 0 0;padding-left:18px}
 .src li{margin:2px 0;line-height:1.6}
 @media(max-width:559px){.bubble{max-width:88%}.send{min-width:60px}}
@@ -142,7 +145,23 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         var ul = el('ul');
         opts.sources.forEach(function (s) {
           var li = el('li');
-          li.textContent = '《' + s.title + '》';
+          var label = s.label || s.title || '';
+          var kind = s.type === 'video' ? '影片' : (s.type === 'book' ? '書籍' : '');
+          if (kind) {
+            var k = el('span', 'k2');
+            k.textContent = kind;
+            li.appendChild(k);
+          }
+          if (s.url) {
+            var a = el('a');
+            a.href = s.url;
+            a.target = '_blank';
+            a.rel = 'noopener';
+            a.textContent = label;
+            li.appendChild(a);
+          } else {
+            li.appendChild(document.createTextNode(label));
+          }
           ul.appendChild(li);
         });
         box.appendChild(ul);

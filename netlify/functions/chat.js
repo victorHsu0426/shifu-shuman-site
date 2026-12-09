@@ -130,10 +130,96 @@ const CRISIS_NOTE =
   '請你先打 1925（安心專線）或 1995（張老師），或立刻找身邊信任的人陪你說說話。' +
   '你不需要一個人面對，好嗎？\n\n';
 
+
+/* 從長逐字稿中取出與問題最相關的片段（滑動視窗） */
+function bestSnippet(text, question, size) {
+  size = size || 500;
+  const qb = bigrams(question);
+  if (!qb.length) return text.slice(0, size);
+  if (text.length <= size) return text;
+  let bestPos = 0, bestScore = -1;
+  const step = 40;
+  for (let pos = 0; pos < text.length - 1; pos += step) {
+    const win = text.slice(pos, pos + size);
+    let sc = 0;
+    for (const b of qb) if (win.indexOf(b) > -1) sc++;
+    if (sc > bestScore) { bestScore = sc; bestPos = pos; }
+    if (sc >= qb.length) break;
+  }
+  return text.slice(bestPos, bestPos + size);
+}
+
+/* ---------- 可公開顯示的出處（只列公開影片與本站書籍） ---------- */
+const PUBLIC_SOURCES = {
+  '不在乎不要怕 撕掉我的標籤': { type: 'video', label: '不在乎不要怕 1：撕掉我的標籤', url: 'https://www.youtube.com/watch?v=6waz7csBgOg' },
+  '不在乎不要怕 放下仇恨，拒絕自傷': { type: 'video', label: '不在乎不要怕 2：放下仇恨，拒絕自傷', url: 'https://www.youtube.com/watch?v=hrUsw7XRL3c' },
+  '不在乎不要怕 勇敢逆流，散發自心的光芒': { type: 'video', label: '不在乎不要怕 3：勇敢逆流，散發自心的光芒', url: 'https://www.youtube.com/watch?v=n6FqQOOPPFw' },
+  '不在乎不要怕 以正念面對生命的流轉無常': { type: 'video', label: '不在乎不要怕 4：以正念面對生命的流轉無常', url: 'https://shifu-shuman.org/talks/FHAU5TBOLxo.html' },
+  '不在乎不要怕 退一步，進萬里': { type: 'video', label: '不在乎不要怕 5：退一步，進萬里', url: 'https://www.youtube.com/watch?v=t4nliyTR1Ow' },
+  '不在乎不要怕 天堂地獄由我心': { type: 'video', label: '不在乎不要怕 6：天堂地獄由我心', url: 'https://www.youtube.com/watch?v=8ygfJIsRarI' },
+  '不在乎不要怕 平常心的真善美': { type: 'video', label: '不在乎不要怕 7：平常心的真善美', url: 'https://www.youtube.com/watch?v=AbtTKhUgB9M' },
+  '把自己活成一道智慧光': { type: 'video', label: '不在乎不要怕 8：把自己活成一道智慧光', url: 'https://shifu-shuman.org/talks/8zmfVFPv6X0.html' },
+  '四聖諦 知苦斷集，證滅修道': { type: 'video', label: '四聖諦：知苦斷集，證滅修道', url: 'https://www.youtube.com/watch?v=_eBg2zqC-N8' },
+  '四聖諦 解決人生苦惱的工具': { type: 'video', label: '四聖諦：解決人生苦惱的工具', url: 'https://www.youtube.com/watch?v=sl6M58tN_3c' },
+  '八正道 正見 正思惟 正語': { type: 'video', label: '八正道：正見、正思惟、正語', url: 'https://www.youtube.com/watch?v=FPZLI0HSOyk' },
+  '八正道 正業 正命 正精進 正念 正定': { type: 'video', label: '八正道：正業、正命、正精進、正念、正定', url: 'https://www.youtube.com/watch?v=y9Doq324C-o' },
+  '八正道 駕駛八正道車之譬喻': { type: 'video', label: '八正道：駕駛八正道車之譬喻', url: 'https://www.youtube.com/watch?v=z-0xV4DxC54' },
+  '寂照之美：從急躁反應到靜緩回應的練習': { type: 'video', label: '寂照之美：從急躁反應到靜緩回應的練習', url: 'https://www.youtube.com/watch?v=V0BrX_N2fjE' },
+  '讀金剛經，學習家人相處之道': { type: 'video', label: '讀金剛經，學習家人相處之道', url: 'https://www.youtube.com/watch?v=A15hiZufLFc' },
+  '龍樹菩薩的忍辱慧觀': { type: 'video', label: '龍樹菩薩的忍辱慧觀', url: 'https://www.youtube.com/watch?v=R_FxG50EU28' },
+  '從生到死有多遠？讓佛陀來告訴你！': { type: 'video', label: '從生到死有多遠？讓佛陀來告訴你！', url: 'https://www.youtube.com/watch?v=JpJZ8ip-4l8' },
+  '安心之道 以正見和正念面對生命的流轉': { type: 'video', label: '安心之道：以正見和正念面對生命的流轉', url: 'https://www.youtube.com/watch?v=sj_0-RVRdg0' },
+  '一念佛 一念魔': { type: 'video', label: '一念佛，一念魔', url: 'https://www.youtube.com/watch?v=CfE9BPHFRks' },
+};
+
+function publicInfo(title) {
+  if (PUBLIC_SOURCES[title]) return PUBLIC_SOURCES[title];
+  if (title.indexOf('始終心要') > -1) {
+    return { type: 'book', label: '始終心要今說（修訂版）', url: 'https://shifu-shuman.org/books.html' };
+  }
+  if (title.indexOf('不在乎不要怕') > -1) {
+    return { type: 'book', label: '不在乎不要怕', url: 'https://shifu-shuman.org/books.html' };
+  }
+  return null;
+}
+
+/* ---------- 找不到資料時的回覆 ---------- */
+const NO_ANSWER =
+  '阿彌陀佛。這個問題，目前收錄的開示裡還沒有找到相關的內容，師父不想憑空回答。' +
+  '你可以換個說法再問一次，或到「法語問心」用生活化的句子找找看，也可以直接到 YouTube 頻道瀏覽。' +
+  '願你平安吉祥。';
+
+/* ---------- 檢索相關性判斷 ---------- */
+const JUDGE_SYSTEM =
+  '你是檢索品質檢查員。判斷檢索到的開示段落是否與使用者的問題「主題相關」。' +
+  '同一個煩惱、同一個佛法概念、同一種生活處境，才算相關；' +
+  '若只是剛好出現相同的詞（例如都提到「電腦」「什麼」「今天」），但談的是不同主題，就是不相關。' +
+  '只輸出 YES 或 NO，不要其他文字。';
+
+async function judgeRelevant(provider, key, question, hits) {
+  const block = hits
+    .slice(0, 2)
+    .map((h, i) => '[' + (i + 1) + '] ' + bestSnippet(h.text, question, 400))
+    .join('\n\n');
+  const msgs = [
+    { role: 'user', content: '問題：' + question + '\n\n摘錄：\n' + block + '\n\n只回 YES 或 NO。' },
+  ];
+  let out = '';
+  if (provider === 'gemini') {
+    out = await callGemini(key, JUDGE_SYSTEM, msgs, { temperature: 0, maxOutputTokens: 32 });
+  } else {
+    out = await callGroq(key, JUDGE_SYSTEM, msgs, { temperature: 0, max_tokens: 32 });
+  }
+  const yes = /^\s*YES/i.test(out || '');
+  const no = /^\s*NO/i.test(out || '');
+  if (!yes && !no) return true; // 判斷不出來時不擋，交給 sentinel 檢查
+  return yes;
+}
+
 /* ---------- 模型呼叫 ---------- */
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 
-async function callGemini(key, system, messages) {
+async function callGemini(key, system, messages, opts) {
   const chain = [
     process.env.CHAT_MODEL_GEMINI,
     'gemini-3.1-flash-lite',
@@ -146,6 +232,10 @@ async function callGemini(key, system, messages) {
     role: m.role === 'assistant' ? 'model' : 'user',
     parts: [{ text: m.content }],
   }));
+  const gen = Object.assign(
+    { temperature: 0.75, maxOutputTokens: 900 },
+    opts || {}
+  );
 
   let lastErr = null;
   for (const model of chain) {
@@ -158,7 +248,7 @@ async function callGemini(key, system, messages) {
           body: JSON.stringify({
             systemInstruction: { parts: [{ text: system }] },
             contents,
-            generationConfig: { temperature: 0.75, maxOutputTokens: 900 },
+            generationConfig: gen,
           }),
         }
       );
@@ -183,7 +273,8 @@ async function callGemini(key, system, messages) {
   throw lastErr || new Error('gemini_unavailable');
 }
 
-async function callGroq(key, system, messages) {
+async function callGroq(key, system, messages, opts) {
+  const gen = Object.assign({ temperature: 0.75, max_tokens: 900 }, opts || {});
   const res = await fetch(GROQ_URL, {
     method: 'POST',
     headers: {
@@ -193,8 +284,8 @@ async function callGroq(key, system, messages) {
     },
     body: JSON.stringify({
       model: process.env.CHAT_MODEL || 'qwen/qwen3.8-27b',
-      temperature: 0.75,
-      max_tokens: 900,
+      temperature: gen.temperature,
+      max_tokens: gen.max_tokens,
       messages: [{ role: 'system', content: system }, ...messages],
     }),
   });
@@ -303,24 +394,49 @@ exports.handler = async (event) => {
     }
   }
 
+  const geminiKey = (process.env.GEMINI_API_KEY || '').trim();
+  const groqKey = (process.env.GROQ_API_KEY || '').trim();
+
+  // 相關性不足（或完全沒檢索到）：直接回覆「沒有」，不呼叫回答模型
+  let relevant = true;
+  if (!crisis && hits.length) {
+    try {
+      relevant = await judgeRelevant(geminiKey ? 'gemini' : 'groq', geminiKey || groqKey, last, hits);
+    } catch (e) {
+      relevant = true; // 判斷失敗時不擋，交給下面的 sentinel 檢查
+    }
+  }
+  if (!crisis && (!hits.length || !relevant)) {
+    return {
+      statusCode: 200,
+      headers: { ...cors, 'Cache-Control': 'no-store' },
+      body: JSON.stringify({ reply: NO_ANSWER, sources: [] }),
+    };
+  }
+
   const citeRule =
-    '\n\n【出處規則】若你的回答依據下列師父開示摘錄，請在相關段落結尾標註（出處：《標題》），' +
-    '標題必須照抄摘錄上方的出處，不可自行編造或改寫。若摘錄與問題無關，就依教理自然回答，不要硬引用、也不要標出處。' +
-    '不要說「根據檢索」或提到資料庫。';
+    '\n\n【出處規則】只有標示「出處：《…》」的摘錄可以引用，請在相關段落結尾標註（出處：《…》），標題照抄。' +
+    '標示「無公開出處」的摘錄，只能當作背景理解，絕對不要標註來源、書名或影片名稱。' +
+    '不要說「根據檢索」或提到資料庫。' +
+    '\n\n【找不到資料時】若下方沒有提供任何摘錄，或摘錄與使用者的問題無關、不足以回答，' +
+    '請不要憑一般知識作答，只輸出 __NO_ANSWER__，不要加任何其他文字。';
 
   const kbBlock = hits.length
     ? '\n\n【師父開示原文摘錄（供你依據）】\n' +
       hits
         .slice(0, 2)
-        .map((h, i) => '[摘錄' + (i + 1) + '｜出處：《' + h.title + '》]\n' + h.text.slice(0, 500))
+        .map((h, i) => {
+          const p = publicInfo(h.title);
+          const tag = p
+            ? '[摘錄' + (i + 1) + '｜出處：《' + p.label + '》]'
+            : '[摘錄' + (i + 1) + '｜無公開出處]';
+          return tag + '\n' + bestSnippet(h.text, last, 500);
+        })
         .join('\n\n')
     : '';
 
   const system = PERSONA + citeRule + kbBlock;
   let reply = '';
-
-  const geminiKey = (process.env.GEMINI_API_KEY || '').trim();
-  const groqKey = (process.env.GROQ_API_KEY || '').trim();
 
   try {
     if (geminiKey) {
@@ -362,12 +478,30 @@ exports.handler = async (event) => {
 
   if (crisis) reply = CRISIS_NOTE + reply;
 
+  // 只保留可公開顯示的出處（YouTube 影片、本站書籍）
+  const sources = [];
+  const seenSource = new Set();
+  for (const h of hits) {
+    const p = publicInfo(h.title);
+    if (!p) continue;
+    const key = p.type + '|' + p.label;
+    if (seenSource.has(key)) continue;
+    seenSource.add(key);
+    sources.push(p);
+  }
+
+  // 模型判斷摘錄與問題無關：改成溫柔的「沒有」
+  if (reply.indexOf('__NO_ANSWER__') > -1) {
+    reply = NO_ANSWER;
+    sources.length = 0;
+  }
+
   return {
     statusCode: 200,
     headers: { ...cors, 'Cache-Control': 'no-store' },
     body: JSON.stringify({
       reply,
-      sources: hits.map((h) => ({ title: h.title })),
+      sources,
     }),
   };
 };

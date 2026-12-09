@@ -115,3 +115,10 @@
 - 容器 GTM-TVX7VCGR 發布版本 3：新增資料層變數 `DLV - video_id`、`DLV - social_network`、`DLV - link_domain`。
 - GA4 事件標籤加入三個事件參數，值分別對應上述變數；之後可在 GA4 依影片、社群平台、外連網域分析。
 - 其餘參數（chapter_time、method、results、result_category、video_file）尚未加入，需要時再補。
+
+## 🆕 2026-12-09 對話出處與無資料回覆
+
+- `netlify/functions/chat.js`：出處只保留公開 YouTube 影片（19 部）與本站書籍（《不在乎不要怕》《始終心要今說》）；其餘逐字稿只作理解，不顯示標題、不標出處。
+- 新增檢索相關性判斷（Gemini 小額呼叫）：摘錄與問題主題不符就回覆「目前收錄的開示裡還沒有找到相關內容」；並把摘錄改為「最相關片段」而非開場。
+- `chat.html`：出處改為「影片／書籍」標籤＋可點連結。
+- 部署：`npx.cmd netlify-cli deploy --prod --site 08d6e96c-ea65-44da-a260-a1c5732efd47 --dir <含kb/chunks.json的目錄> --functions netlify/functions`（Netlify CLI 已登入 shuchilin0426@gmail.com）。
