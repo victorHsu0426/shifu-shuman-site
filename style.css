@@ -251,3 +251,18 @@ button.tt:hover{text-decoration:underline}
 .nf-links a{color:var(--accent-d);text-decoration:none}
 .nf-links a:hover{text-decoration:underline}
 .nf-note{font-size:.8rem;color:var(--muted);margin-top:26px}
+
+/* ---------- 近期活動卡片 ---------- */
+.ev-grid{display:grid;gap:14px;margin:16px 0 6px}
+@media(min-width:760px){.ev-grid{grid-template-columns:1fr 1fr}}
+.ev-card{display:flex;gap:14px;border:1px solid var(--line);border-radius:12px;background:#fbf8f2;padding:14px 16px}
+.ev-date{flex:none;width:62px;text-align:center;color:var(--accent-d);line-height:1.2}
+.ev-date .m{display:block;font-size:.8rem}
+.ev-date .d{display:block;font-size:1.7rem;font-weight:800}
+.ev-date .w{display:block;font-size:.75rem;color:var(--muted)}
+.ev-body{min-width:0}
+.ev-body h3{font-size:1rem;line-height:1.5;margin:0 0 4px}
+.ev-time,.ev-loc{font-size:.85rem;color:var(--muted);margin:2px 0}
+.ev-desc{font-size:.85rem;color:#4a4a4a;margin:6px 0 8px;line-height:1.7}
+.ev-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.ev-actions .btn{min-height:38px;padding:7px 14px;font-size:.85rem;margin:0}
