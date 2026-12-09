@@ -22,6 +22,7 @@ URL = 'https://calendar.google.com/calendar/ical/%s/public/basic.ics' % CID
 TW = timezone(timedelta(hours=8))
 WEEK = ['週一', '週二', '週三', '週四', '週五', '週六', '週日']
 MAX_EVENTS = 8
+HOME_MAX = 4
 
 
 def unfold(s):
@@ -121,8 +122,8 @@ def clean_loc(s):
     return s
 
 
-def build_cards(events):
-    events = sorted(events, key=lambda e: e['start'])[:MAX_EVENTS]
+def build_cards(events, limit=MAX_EVENTS):
+    events = sorted(events, key=lambda e: e['start'])[:limit]
     if not events:
         return '<p class="meta">目前沒有近期活動。</p>'
     cards = []
@@ -156,17 +157,19 @@ def build_cards(events):
 
 def main():
     events = dedupe(fetch_events())
-    block = build_cards(events)
+    block_all = build_cards(events, MAX_EVENTS)
+    block_home = build_cards(events, HOME_MAX)
     for page in PAGES:
         s = open(page, encoding='utf-8').read()
         if '<!-- EVENTS:START -->' not in s:
             print('跳過（沒有標記）：', os.path.basename(page))
             continue
+        block = block_home if os.path.basename(page) == 'index.html' else block_all
         s = re.sub(r'<!-- EVENTS:START -->.*?<!-- EVENTS:END -->',
                    '<!-- EVENTS:START -->\n' + block + '\n<!-- EVENTS:END -->', s, flags=re.S)
         open(page, 'w', encoding='utf-8').write(s)
-        print('已更新', os.path.basename(page))
-    print('共 %d 場活動' % min(len(events), MAX_EVENTS))
+        print('已更新', os.path.basename(page), '（%d 場）' % block.count('ev-card'))
+    print('行事曆共 %d 場；首頁顯示 %d 場' % (min(len(events), MAX_EVENTS), min(len(events), HOME_MAX)))
 
 
 if __name__ == '__main__':
