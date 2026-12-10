@@ -421,8 +421,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       if(!ranked.length){ showNoAnswer(q); return; }
 
+      // 只留與最高分接近的項目，避免塞進勉強相關的影片
+      var cutoff = ranked[0].s >= 95 ? 90 : 85;
+      ranked = ranked.filter(function(x){ return x.s >= cutoff; });
+
       var picked = ranked.slice(0, 3).map(function(x){ return x.e; });
-      var note = ranked[0].s < 95
+      var note = ranked.some(function(x){ return x.s < 95; })
         ? "師父沒有直接談到這個問題，以下是與主題相近、可能對你有幫助的開示。"
         : "";
       paint(q, { picked: picked, tokens: res.tokens, totalMatched: res.totalMatched }, note);
@@ -468,9 +472,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     .then(function(data){
       DB = data;
       var params = new URLSearchParams(location.search);
-      var initQ = params.get("q") || "很在意別人眼光，被貼標籤怎麼辦";
+      var fromUrl = params.get("q");
+      var initQ = fromUrl || "很在意別人眼光，被貼標籤怎麼辦";
       input.value = initQ;
-      render(initQ);
+      if(fromUrl){
+        render(initQ);
+      } else {
+        var r0 = pickTop3(initQ);
+        paint(initQ, { picked: r0.picked.slice(0, 3), tokens: r0.tokens, totalMatched: r0.totalMatched }, "");
+      }
     })
     .catch(function(){
       document.getElementById("res-meta").textContent = "題庫載入失敗，請稍後重試。";
