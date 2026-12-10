@@ -122,3 +122,10 @@
 - 新增檢索相關性判斷（Gemini 小額呼叫）：摘錄與問題主題不符就回覆「目前收錄的開示裡還沒有找到相關內容」；並把摘錄改為「最相關片段」而非開場。
 - `chat.html`：出處改為「影片／書籍」標籤＋可點連結。
 - 部署：`npx.cmd netlify-cli deploy --prod --site 08d6e96c-ea65-44da-a260-a1c5732efd47 --dir <含kb/chunks.json的目錄> --functions netlify/functions`（Netlify CLI 已登入 shuchilin0426@gmail.com）。
+
+## 🆕 2026-12-10 法語問心相關性門檻
+
+- 新增 `netlify/functions/relevance.js`：以 Gemini 對「問題 vs 前 3 部候選開示」評分 0–100。
+- `ask.html`：送出問題後先顯示「正在確認相關性…」，分數 <95 改顯示「師父目前的開示中還沒有直接談到」，不列影片；服務失敗則照常顯示（不擋）。
+- 輸入改為 500ms 防抖，避免每次打字都呼叫。
+- chat.js／relevance.js CORS 允許 localhost 與 127.0.0.1。

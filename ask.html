@@ -30,6 +30,9 @@
 .res-head h2{margin:0;font-size:1.3rem}
 .res-grid{display:grid;gap:18px}
 .rcard{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:grid;gap:0;box-shadow:0 2px 8px rgba(60,45,20,.05)}
+.noans{background:#fff;border:1px dashed var(--line);border-radius:16px;padding:26px 22px;text-align:center;color:#5a5044;line-height:1.9}
+.noans .na-lead{font-size:1.05rem;color:var(--accent-d);font-weight:700;margin:0 0 8px}
+.noans a{color:var(--accent-d)}
 @media(min-width:740px){.rcard{grid-template-columns:300px 1fr}}
 .rthumb{position:relative;background:#1a1612;display:block;overflow:hidden;min-height:175px}
 .rthumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
@@ -292,9 +295,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     return {picked: picked, totalMatched: scored.length, tokens: tokens};
   }
 
-  function render(q){
-    if(!DB.length) return;
-    var res = pickTop3(q);
+  function paint(q, res){
     var grid = document.getElementById("res-grid");
     var titleEl = document.getElementById("res-title");
     var metaEl = document.getElementById("res-meta");
@@ -357,12 +358,67 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     }).join("");
   }
 
+  var REL_URL = 'https://shuman-chat.netlify.app/.netlify/functions/relevance';
+  var relSeq = 0;
+
+  function checkRelevance(q, picked){
+    var items = picked.map(function(e){
+      return { title: e.item.title, desc: e.item.desc || '', ch: (e.item.ch || []).slice(0, 6) };
+    });
+    return fetch(REL_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ question: q, items: items })
+    }).then(function(r){ return r.json(); }).then(function(d){
+      return (typeof d.score === 'number') ? d.score : null;
+    });
+  }
+
+  function showNoAnswer(q){
+    var grid = document.getElementById("res-grid");
+    var titleEl = document.getElementById("res-title");
+    var metaEl = document.getElementById("res-meta");
+    titleEl.textContent = "這個問題，師父目前的開示中還沒有直接談到";
+    metaEl.textContent = "換個說法再問一次，或到「與師父對話」慢慢聊";
+    grid.innerHTML = '<div class="noans">' +
+      '<p class="na-lead">不是沒有答案，而是因緣還沒相應。</p>' +
+      '<p>您可以換個說法再試一次，或到 <a href="chat.html">與師父對話</a> 聊聊；' +
+      '也可以直接到 <a href="https://www.youtube.com/@Shifu-Shuman" target="_blank" rel="noopener">YouTube 頻道</a> 瀏覽其他開示。</p>' +
+      '</div>';
+  }
+
+  function render(q){
+    if(!DB.length) return;
+    var res = pickTop3(q);
+    var titleEl = document.getElementById("res-title");
+    var metaEl = document.getElementById("res-meta");
+    var grid = document.getElementById("res-grid");
+
+    if(!q || !q.trim()){ paint(q, res); return; }
+
+    var seq = ++relSeq;
+    titleEl.textContent = "正在確認相關性…";
+    metaEl.textContent = "讓師父找一下相關的開示";
+    grid.innerHTML = '<div class="noans"><p>正在為您確認，請稍候……</p></div>';
+
+    checkRelevance(q, res.picked).then(function(score){
+      if(seq !== relSeq) return;
+      if(score === null || score >= 95){ paint(q, res); }
+      else { showNoAnswer(q); }
+    }).catch(function(){
+      if(seq === relSeq) paint(q, res);
+    });
+  }
+
+  var inputTimer = null;
   var input = document.getElementById("ask-input");
   document.getElementById("ask-form").addEventListener("submit", function(){
+    clearTimeout(inputTimer);
     render(input.value);
   });
   input.addEventListener("input", function(){
-    render(input.value);
+    clearTimeout(inputTimer);
+    inputTimer = setTimeout(function(){ render(input.value); }, 500);
   });
 
   var chips = document.querySelectorAll(".chip");

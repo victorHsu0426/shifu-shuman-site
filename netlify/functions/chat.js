@@ -330,7 +330,7 @@ function sanitize(list) {
 exports.handler = async (event) => {
   const origin = process.env.ALLOWED_ORIGIN || 'https://shifu-shuman.org';
   const allowOrigin =
-    event.headers.origin === origin || /^http:\/\/localhost(:\d+)?$/.test(event.headers.origin || '')
+    event.headers.origin === origin || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(event.headers.origin || '')
       ? event.headers.origin
       : origin;
   const cors = {
