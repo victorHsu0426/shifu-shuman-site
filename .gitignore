@@ -15,3 +15,6 @@ _talk_cache/
 # 尚未排入批次的樣板頁
 /talks/FHAU5TBOLxo.html
 /talks/8zmfVFPv6X0.html
+
+# Netlify CLI 本機狀態
+.netlify/
