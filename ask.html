@@ -33,6 +33,8 @@
 .noans{background:#fff;border:1px dashed var(--line);border-radius:16px;padding:26px 22px;text-align:center;color:#5a5044;line-height:1.9}
 .noans .na-lead{font-size:1.05rem;color:var(--accent-d);font-weight:700;margin:0 0 8px}
 .noans a{color:var(--accent-d)}
+.relnote{background:#fdf8ec;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;
+  padding:10px 14px;margin:0 0 14px;font-size:.9rem;color:#5a5044;line-height:1.7}
 @media(min-width:740px){.rcard{grid-template-columns:300px 1fr}}
 .rthumb{position:relative;background:#1a1612;display:block;overflow:hidden;min-height:175px}
 .rthumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
@@ -126,7 +128,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     ["無常","失去","過世","往生","死亡","生死","生病","老病","失智","助念","回向","因果","業力","宿命","命運"],
     ["打坐","靜坐","禪修","冥想","妄想","雜念","昏沉","盤腿","呼吸","數息","觀心","止觀","半日禪","正念"],
     ["空性","無我","緣起","假有","中道","三諦","三觀","天台","始終心要","般若","金剛經","六如偈","如幻","無相"],
-    ["工作","職場","退休","賺錢","名利","選擇","迷惘","方向","精進","拜佛","誦經","普門品","法華經","六祖壇經","華嚴經","戒律","十善","八關齋戒"]
+    ["工作","職場","退休","賺錢","名利","選擇","迷惘","方向","精進","拜佛","誦經","普門品","法華經","六祖壇經","華嚴經","戒律","十善","八關齋戒"],
+    ["睡不著","失眠","睡不好","睡眠","入睡","半夜醒來","躺著睡不著","睡前","觀息","數息","呼吸","放鬆"]
   ];
 
   var STOP = {"請問":1,"師父":1,"法師":1,"見額":1,"什麼":1,"怎麼":1,"如何":1,"為什麼":1,"可以":1,"應該":1,"覺得":1,"自己":1,"一直":1,"一個":1,"我們":1,"你們":1,"他們":1,"這個":1,"那個":1,"怎麼辦":1,"好嗎":1,"嗎":1,"呢":1,"吧":1,"啊":1,"的":1,"了":1,"是":1,"在":1,"有":1,"和":1,"與":1,"或":1,"都":1,"很":1,"太":1,"不":1};
@@ -228,9 +231,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     // 同義詞延伸命中
     for(var i=0;i<tokens.expanded.length;i++){
       var ew = tokens.expanded[i];
-      if(titleL.indexOf(ew) !== -1) score += 4.5;
-      if(catL.indexOf(ew) !== -1) score += 2.5;
-      if(descL.indexOf(ew) !== -1) score += 2;
+      if(titleL.indexOf(ew) !== -1) score += 10;
+      if(catL.indexOf(ew) !== -1) score += 6;
+      if(descL.indexOf(ew) !== -1) score += 4;
     }
 
     // 時間軸章節精準命中
@@ -286,7 +289,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     // 在「自動推薦」模式下，確保長片與短片兼顧且不重複同系列塞滿
     var picked = [];
     var usedId = {};
-    for(var i=0;i<scored.length && picked.length < 3;i++){
+    for(var i=0;i<scored.length && picked.length < 10;i++){
       var cand = scored[i];
       if(usedId[cand.item.id]) continue;
       picked.push(cand);
@@ -295,7 +298,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     return {picked: picked, totalMatched: scored.length, tokens: tokens};
   }
 
-  function paint(q, res){
+  function paint(q, res, note){
     var grid = document.getElementById("res-grid");
     var titleEl = document.getElementById("res-title");
     var metaEl = document.getElementById("res-meta");
@@ -309,7 +312,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     }
 
     var rankLabels = ["第一推薦｜最契合主題", "第二推薦｜延伸觀照", "第三推薦｜日常落實"];
-    grid.innerHTML = res.picked.map(function(entry, idx){
+    var noteHtml = note ? '<div class="relnote">' + note + '</div>' : '';
+    grid.innerHTML = noteHtml + res.picked.map(function(entry, idx){
       var v = entry.item;
       var isShort = v.type === "short";
       var badge = isShort ? "短開示 · 1–3 分鐘" : "完整講經開示";
@@ -370,7 +374,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ question: q, items: items })
     }).then(function(r){ return r.json(); }).then(function(d){
-      return (typeof d.score === 'number') ? d.score : null;
+      return Array.isArray(d.scores) ? d.scores : null;
     });
   }
 
@@ -394,19 +398,36 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     var metaEl = document.getElementById("res-meta");
     var grid = document.getElementById("res-grid");
 
-    if(!q || !q.trim()){ paint(q, res); return; }
+    if(!q || !q.trim()){
+      paint(q, { picked: res.picked.slice(0, 3), tokens: res.tokens, totalMatched: res.totalMatched }, "");
+      return;
+    }
 
     var seq = ++relSeq;
     titleEl.textContent = "正在確認相關性…";
     metaEl.textContent = "讓師父找一下相關的開示";
     grid.innerHTML = '<div class="noans"><p>正在為您確認，請稍候……</p></div>';
 
-    checkRelevance(q, res.picked).then(function(score){
+    checkRelevance(q, res.picked).then(function(scores){
       if(seq !== relSeq) return;
-      if(score === null || score >= 95){ paint(q, res); }
-      else { showNoAnswer(q); }
+      if(!scores){ paint(q, res, ""); return; }
+
+      var ranked = [];
+      for(var i=0;i<res.picked.length;i++){
+        var s = scores[i];
+        if(typeof s === "number" && s >= 85) ranked.push({ e: res.picked[i], s: s });
+      }
+      ranked.sort(function(a,b){ return b.s - a.s; });
+
+      if(!ranked.length){ showNoAnswer(q); return; }
+
+      var picked = ranked.slice(0, 3).map(function(x){ return x.e; });
+      var note = ranked[0].s < 95
+        ? "師父沒有直接談到這個問題，以下是與主題相近、可能對你有幫助的開示。"
+        : "";
+      paint(q, { picked: picked, tokens: res.tokens, totalMatched: res.totalMatched }, note);
     }).catch(function(){
-      if(seq === relSeq) paint(q, res);
+      if(seq === relSeq) paint(q, res, "");
     });
   }
 
